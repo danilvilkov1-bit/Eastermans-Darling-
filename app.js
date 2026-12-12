@@ -13,29 +13,29 @@ const scenes = [
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · COYLE APPROACHING",speaker:"Реагент",title:"Он здесь",
     text:"Дверь с грохотом распахивается. Койл врывается в комнату и набрасывается на ближайшего реагента. Тот падает, а Койл уже переключает внимание на остальных.\n\n— Вы что, решили тут устроить чаепитие?! Ключи сами себя не найдут!\n\nОн не останавливает испытание. Наоборот — продолжает требовать, чтобы вы искали ключи, пока сам избивает и преследует реагентов. Один из них кричит тебе, чтобы ты бежала.",
-    choices:[{label:"Бросить поиски и скрыться за дверью.",next:3,flag:"escaped_first"},{label:"Отвлечь Койла, дав остальным время убежать.",next:3,flag:"distracted"}],
+    choices:[{label:"Бросить поиски и скрыться за дверью.",next:3,flag:"escaped_first",damage:4,stress:3},{label:"Отвлечь Койла, дав остальным время убежать.",next:3,flag:"distracted",damage:22,stress:14}],
     coyle:true
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · LOCKER CORRIDOR",speaker:"Рассказчик",title:"Передышка ненадолго",
     text:"Ты успеваешь оторваться от Койла и скрываешься в боковом коридоре. За дверью слышны его шаги и крики. Где-то рядом реагенты всё ещё пытаются закончить задание.\n\nНо без ключей выход не открыть. Придётся вернуться к телам, пока Койл занят кем-то другим.",
-    choices:[{label:"Вернуться в комнату обыска через боковой проход.",next:4,flag:"returned"},{label:"Проверить соседний кабинет — возможно, там есть другой путь.",next:4,flag:"alternate_route"}]
+    choices:[{label:"Вернуться в комнату обыска через боковой проход.",next:4,flag:"returned",damage:0,stress:5},{label:"Проверить соседний кабинет — возможно, там есть другой путь.",next:4,flag:"alternate_route",damage:5,stress:2}]
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · BODY SEARCH",speaker:"Рассказчик",title:"Первый ключ",
     text:"В комнате на несколько секунд становится тихо. Ты заставляешь себя сосредоточиться и продолжаешь обыск. В одном из тел наконец находится ключ.\n\nИз коридора доносится шум: Койл снова гонится за реагентами. На столе остаются ещё тела, а значит, нужен и второй ключ. Ты прячешь найденное и продолжаешь работу.",
-    choices:[{label:"Искать второй ключ, не теряя времени.",next:5,flag:"key_one"},{label:"Подождать, пока Койл пробежит мимо.",next:5,flag:"waited"}]
+    choices:[{label:"Искать второй ключ, не теряя времени.",next:5,flag:"key_one",damage:5,stress:7},{label:"Подождать, пока Койл пробежит мимо.",next:5,flag:"waited",damage:0,stress:3}]
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · PURSUIT",speaker:"Койл",title:"Никакого безопасного места",
     text:"Койл замечает тебя снова. Он резко сокращает расстояние, хватает одного из реагентов и сбивает его с ног.\n\n— Я сказал работать! Думаете, если побегаете по коридорам, задание выполнится само?!\n\nТебе приходится выбирать: продолжить поиск второго ключа или использовать короткую возможность и броситься к выходу из комнаты. Койл не собирается давать вам передышку.",
-    choices:[{label:"Рвануть к последнему столу и забрать второй ключ.",next:6,flag:"risked_search"},{label:"Увести Койла за собой, чтобы остальные нашли ключ.",next:6,flag:"lured_coyle"}],
+    choices:[{label:"Рвануть к последнему столу и забрать второй ключ.",next:6,flag:"risked_search",damage:24,stress:15},{label:"Увести Койла за собой, чтобы остальные нашли ключ.",next:6,flag:"lured_coyle",damage:12,stress:9}],
     coyle:true
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · EXIT DOOR",speaker:"Рассказчик",title:"Ключи собраны",
     text:"Второй ключ найден. Теперь у тебя оба. В коридоре начинается суматоха: реагенты бегут к запертой двери, а Койл пытается перехватить их.\n\nТы вставляешь ключи в замки. За спиной слышатся приближающиеся шаги. Осталось только открыть дверь и успеть проскочить внутрь.",
-    choices:[{label:"Открыть дверь и помочь ближайшему реагенту пройти.",next:7,flag:"helped"},{label:"Проскользнуть первой, пока дверь открыта.",next:7,flag:"escaped"}]
+    choices:[{label:"Открыть дверь и помочь ближайшему реагенту пройти.",next:7,flag:"helped",damage:10,stress:5},{label:"Проскользнуть первой, пока дверь открыта.",next:7,flag:"escaped",damage:0,stress:2}]
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · TRIAL COMPLETE",speaker:"Рассказчик",title:"Испытание окончено",
@@ -43,14 +43,20 @@ const scenes = [
     choices:[],ending:true
   }
 ];
-let currentScene=0, selectedChoice=null;
+let currentScene=0, selectedChoice=null, health=100, sanity=100;
 const $=id=>document.getElementById(id);
 const screens=["title-screen","story-screen","pause-screen"];
 function showScreen(id){screens.forEach(x=>$(x).classList.toggle("active",x===id));}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch{return null}}
 function updateContinue(){$("continue-button").hidden=!readSave();}
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1800);}
-function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify({scene:currentScene,updated:Date.now()}));updateContinue();$("save-status").textContent="СОХРАНЕНО";if(showMessage)toast("Прогресс сохранён");}
+function updateStatus(){
+  health=Math.max(0,Math.min(100,health));sanity=Math.max(0,Math.min(100,sanity));
+  $("health-value").textContent=health;$("sanity-value").textContent=sanity;
+  $("health-fill").style.width=health+"%";$("sanity-fill").style.width=sanity+"%";
+  $("health-fill").classList.toggle("critical",health<=30);$("sanity-fill").classList.toggle("critical",sanity<=30);
+}
+function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify({scene:currentScene,health,sanity,updated:Date.now()}));updateContinue();$("save-status").textContent="СОХРАНЕНО";if(showMessage)toast("Прогресс сохранён");}
 function renderScene(index){
   currentScene=Math.max(0,Math.min(index,scenes.length-1));
   const s=scenes[currentScene];selectedChoice=null;
@@ -64,13 +70,13 @@ function renderScene(index){
   $("next-button").innerHTML="Продолжить <span>→</span>";
   $("stage").className="stage "+(s.coyle?"stage-coyle stage-alert":"");
   $("other-character").classList.toggle("hidden",!s.coyle);
-  showScreen("story-screen");saveGame(false);
+  updateStatus();showScreen("story-screen");saveGame(false);
 }
 function startGame(){localStorage.removeItem(SAVE_KEY);renderScene(0);}
 function continueGame(){renderScene(readSave()?.scene??0);}
 $("start-button").addEventListener("click",startGame);
 $("continue-button").addEventListener("click",continueGame);
-$("next-button").addEventListener("click",()=>{const s=scenes[currentScene];if(s.choices.length&&!selectedChoice){toast("Сначала выбери вариант");return;}renderScene(selectedChoice?selectedChoice.next:Math.min(currentScene+1,scenes.length-1));});
+$("next-button").addEventListener("click",()=>{const s=scenes[currentScene];if(s.choices.length&&!selectedChoice){toast("Сначала выбери вариант");return;}if(selectedChoice)applyChoice(selectedChoice);else renderScene(Math.min(currentScene+1,scenes.length-1));});
 $("save-button").addEventListener("click",()=>saveGame(true));
 $("menu-button").addEventListener("click",()=>showScreen("pause-screen"));
 $("resume-button").addEventListener("click",()=>showScreen("story-screen"));
