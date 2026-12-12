@@ -315,7 +315,7 @@ const scenes = [
     text:"На терминале появляется новый приказ: архив должен быть опечатан, персонал — эвакуирован в контрольную зону, а все незарегистрированные лица — переданы службе безопасности. В соседнем коридоре слышны быстрые шаги. Чрезвычайная ситуация уже не ограничивается одним отделением.\n\nИстерман сообщает, что может провести Вику через служебный выход, но не обещает, что Murkoff позволит ей уйти с документами. Алиса предлагает другой маршрут и требует, чтобы Вика передала ей копии. На экране остаётся открытым канал внутренней связи с администрацией.",
     choices:[
       {label:"Использовать служебный выход и уйти с доказательствами.",next:48,flag:"escapedMurkoff",effects:{independence:6,composure:2}},
-      {label:"Остаться и предложить администрации сделку на своих условиях.",next:49,flag:"negotiatedPower",effects:{independence:4,evidence:2}},
+      {label:"Остаться и предложить администрации сделку на своих условиях.",next:49,flag:"openedNegotiations",effects:{independence:4,evidence:2}},
       {label:"Передать документы Алисе и довериться её маршруту.",next:50,flag:"gaveRecordsToAlice",effects:{trust:-1,independence:1}},
       {label:"Остаться с Истерманом и потребовать, чтобы он решил вопрос.",next:51,flag:"stayedWithEastman",effects:{attachment:3,trust:1}}
     ]
@@ -332,7 +332,7 @@ const scenes = [
     chapter:"ГЛАВА 11 · РЕШЕНИЕ",label:"ADMINISTRATION NEGOTIATION",speaker:"Рассказчик",title:"Своя цена",
     text:"Вика остаётся в контрольной зоне и выходит на связь с администрацией. Она не предлагает забыть случившееся. Она показывает, что располагает журналами наблюдения, протоколом и доказательствами заранее подготовленного маршрута.\n\nЕй предлагают должность координатора при условии, что материалы останутся внутри Murkoff. Вика понимает цену предложения: она сможет влиять на решения, но окажется частью той же структуры, которая следила за ней. Она не принимает условия автоматически и требует закрепить собственные полномочия.",
     choices:[
-      {label:"Принять переговоры и потребовать реальных полномочий.",next:52,flag:"powerTermsAccepted",effects:{independence:3,murkoffLoyalty:4}},
+      {label:"Принять переговоры и потребовать реальных полномочий.",next:52,flag:"powerTermsAccepted",flags:["negotiatedPower"],effects:{independence:3,murkoffLoyalty:4}},
       {label:"Отказаться от должности, но сохранить доступ к архиву.",next:52,flag:"keptArchiveAccess",effects:{independence:2,evidence:2}}
     ]
   },
@@ -421,7 +421,7 @@ function renderScene(index){
       {label:"Принять исход, в котором Murkoff сохранила контроль.",next:56},
       {label:"Остаться рядом с Истерманом уже не как подопечная.",next:57,requires:{trust:40,independence:65,attachment:45,evidence:10,flag:"powerRelationEnded"}}
     ];
-    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==53||(storyState.independence<=60&&!f.negotiatedPower)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
+    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==53||(storyState.independence<=60&&!f.negotiatedPower&&!f.powerRelationEnded)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
     if(!s.choices.length)s.choices=[options[3]];
   }
   if(currentScene===12){
