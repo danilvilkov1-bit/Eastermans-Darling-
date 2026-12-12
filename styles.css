@@ -56,3 +56,19 @@ h1 em{font-weight:400;color:#c5a0a5}
 @media(min-width:600px){.app-shell{padding-left:42px;padding-right:42px}.title-art{height:280px}.dialogue-panel{padding:25px}.scene-visual{height:270px}}
 @media(max-height:650px){.title-art{height:26vh;min-height:145px}.title-copy{margin:0 0 12px}h1{font-size:50px;margin:12px 0}.subtitle{font-size:11px}.screen{padding-top:10px}.scene-visual{height:160px}.dialogue-text{min-height:45px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Alpha 2: поезд и станция */
+.scene-visual.train{background:linear-gradient(180deg,#20202a,#101018)}
+.train-window{position:absolute;left:12%;top:12%;width:76%;height:43%;border:7px solid #38333d;background:linear-gradient(100deg,#11121b,#33313d 45%,#101018);box-shadow:0 0 22px #000}
+.window-glow{position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,#d2b2a51a 50%,transparent 65%);animation:passing 5s linear infinite}
+.train-seat{position:absolute;left:8%;bottom:-8%;width:38%;height:42%;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#29212b,#57404a,#241e2a);border:1px solid #8a697344}
+.train-seat.second{left:auto;right:8%;transform:scaleX(-1);filter:brightness(.8)}
+.train-aisle{position:absolute;left:44%;bottom:0;width:12%;height:40%;background:linear-gradient(#15121a,#08080d)}
+.scene-visual.platform{background:linear-gradient(180deg,#262330,#111018)}
+.platform-roof{position:absolute;inset:0 0 48% 0;background:linear-gradient(170deg,#34303a,#17151e);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.platform-light{position:absolute;top:5%;left:42%;width:16%;height:72%;background:#d7c1bd20;filter:blur(22px)}
+.train-front{position:absolute;left:27%;bottom:0;width:46%;height:55%;border:2px solid #65545e;border-radius:42% 42% 0 0;background:linear-gradient(90deg,#111018,#37303b,#111018);box-shadow:0 0 35px #000}
+.scene-visual.station,.scene-visual.facility{background:linear-gradient(180deg,#24212d,#111018)}
+.station-door,.facility-door{position:absolute;left:31%;bottom:0;width:38%;height:82%;border:2px solid #65545e;background:linear-gradient(90deg,#121019,#302936,#121019);box-shadow:0 0 35px #000}
+.station-door:after{content:"";position:absolute;top:10%;left:10%;right:10%;height:1px;background:#b58f9666;box-shadow:0 0 14px #b58f96}
+.station-lamp,.facility-light{position:absolute;top:4%;left:42%;width:16%;height:35%;background:#d6b6ad28;filter:blur(18px)}
+@keyframes passing{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
