@@ -3,49 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111018">
-  <meta name="description" content="Easterman's Darling — 2D survival horror с элементами визуальной новеллы.">
+  <meta name="theme-color" content="#0c0d12">
+  <meta name="description" content="Easterman's Darling — горизонтальная визуальная новелла во вселенной Outlast Trials.">
   <title>Easterman's Darling</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app-shell">
-    <div class="grain" aria-hidden="true"></div>
-    <header class="topbar">
-      <span class="eyebrow">2D SURVIVAL HORROR · ИССЛЕДОВАНИЕ</span>
-      <button class="icon-button" id="sound-toggle" type="button" aria-label="Звук выключен">♫</button>
-    </header>
-    <section class="screen active" id="title-screen" aria-labelledby="game-title">
-      <div class="title-art asylum-cover" aria-hidden="true"><div class="cover-building"><span class="cover-window"></span><span class="cover-window"></span><span class="cover-window"></span></div><span class="art-caption">MOUNT MASSIVE ASYLUM · MURKOFF</span></div>
-      <div class="title-copy">
-        <p class="kicker">ТЫ ЕДЕШЬ ЕГО ИСКАТЬ</p>
-        <h1 id="game-title">Easterman's<br><em>Darling</em></h1>
-        <p class="subtitle">Шаттл доставит тебя к лечебнице. Обратно путь может оказаться сложнее.</p>
+<main class="app">
+  <section id="title-screen" class="screen title-screen active">
+    <div class="title-backdrop"><div class="title-light"></div><div class="title-grid"></div></div>
+    <div class="title-content">
+      <p class="eyebrow">MURKOFF SYSTEMS · CLASSIFIED PROGRAM</p>
+      <h1>EASTERMAN'S<br><em>DARLING</em></h1>
+      <p class="tagline">Некоторые испытания заканчиваются не тогда, когда гаснет свет.</p>
+      <div class="title-actions">
+        <button id="start-button" class="button primary">Начать историю <span>→</span></button>
+        <button id="continue-button" class="button secondary" hidden>Продолжить</button>
       </div>
-      <div class="menu-actions">
-        <button class="primary-button" id="start-button">Начать историю <span>→</span></button>
-        <button class="secondary-button" id="continue-button" hidden>Продолжить</button>
-        <button class="text-button" id="reset-button">Сбросить прогресс</button>
-      </div>
-      <footer class="title-footer"><span>ALPHA 7</span><span>МОБИЛЬНАЯ ВЕРСИЯ</span></footer>
+      <span class="version">VISUAL NOVEL · 16:9</span>
+    </div>
+  </section>
+
+  <section id="story-screen" class="screen story-screen">
+    <header class="hud"><span class="hud-brand">EASTERMAN'S DARLING</span><span id="chapter-label">ИСПЫТАНИЕ КОЙЛА</span><div class="hud-actions"><button id="save-button" class="hud-button" title="Сохранить">СОХР.</button><button id="menu-button" class="hud-button" title="Меню">Ⅱ</button></div></header>
+    <div id="stage" class="stage">
+      <div class="stage-bg bg-trial"><div class="ceiling-lamp"></div><div class="rear-door"></div><div class="warning-light"></div><div class="stage-floor"></div><div class="stage-label" id="stage-label">POLICE STATION · TRIAL AREA</div></div>
+      <div class="scene-atmosphere"></div>
+      <div id="girl" class="character girl" aria-label="Героиня"><div class="girl-hair"></div><div class="girl-head"><i></i><b></b></div><div class="girl-body"></div><div class="girl-arm left"></div><div class="girl-arm right"></div></div>
+      <div id="other-character" class="character other hidden"><div class="other-head"></div><div class="other-body"></div></div>
+      <div class="scene-vignette"></div>
+    </div>
+    <section class="dialogue">
+      <div class="dialogue-top"><span id="speaker">РАССКАЗЧИК</span><span id="scene-counter">01 / 05</span></div>
+      <h2 id="dialogue-title">Испытание начинается</h2>
+      <p id="dialogue-text"></p>
+      <div id="choices" class="choices"></div>
+      <button id="next-button" class="next-button">Продолжить <span>→</span></button>
     </section>
-    <section class="screen" id="story-screen" aria-live="polite">
-      <div class="chapter-line"><span id="chapter-label">ПРОЛОГ</span><span id="scene-counter">01 / 16</span></div>
-      <div class="scene-visual" id="scene-visual"><div class="asylum-hall"><div class="asylum-door"></div><div class="asylum-lamp"></div></div><span class="visual-note" id="visual-note">MOUNT MASSIVE</span></div>
-      <article class="dialogue-panel">
-        <p class="speaker" id="speaker">Рассказчик</p>
-        <h2 id="dialogue-title">Добро пожаловать.</h2>
-        <p class="dialogue-text" id="dialogue-text"></p>
-        <div class="choices" id="choices"></div>
-        <button class="next-button" id="next-button">Далее <span>→</span></button>
-      </article>
-      <footer class="game-footer"><button class="small-button" id="save-button">Сохранить</button><button class="small-button" id="menu-button">В меню</button></footer>
-    </section>
-    <section class="screen" id="pause-screen">
-      <div class="pause-card"><p class="kicker">ПАУЗА</p><h2>История подождёт.</h2><button class="primary-button" id="resume-button">Вернуться <span>→</span></button><button class="secondary-button" id="pause-save-button">Сохранить прогресс</button><button class="text-button" id="pause-menu-button">В главное меню</button></div>
-    </section>
-    <div class="toast" id="toast" role="status"></div>
-  </main>
-  <script src="app.js"></script>
+    <footer class="story-footer"><span>PROGRAM: COYLE</span><span id="save-status">АВТОСОХРАНЕНИЕ</span></footer>
+  </section>
+  <section id="pause-screen" class="screen pause-screen">
+    <div class="pause-card"><p class="eyebrow">MURKOFF SYSTEMS</p><h2>Пауза</h2><button id="resume-button" class="button primary">Вернуться к испытанию →</button><button id="pause-menu-button" class="button secondary">В главное меню</button><button id="reset-button" class="button quiet">Сбросить прогресс</button></div>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+</main>
+<script src="app.js"></script>
 </body>
 </html>

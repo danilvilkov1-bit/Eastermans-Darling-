@@ -1,172 +1,62 @@
-const SAVE_KEY = "eastermans-darling-alpha7";
+const SAVE_KEY = "eastermans-darling-visual-novel-v1";
 const scenes = [
-  {chapter:"ПРОЛОГ · ЛИЧНАЯ ЯЧЕЙКА",counter:"01 / 16",visual:"SLEEP ROOM · ЛИЧНАЯ КОМНАТА РЕАГЕНТКИ",type:"cell",speaker:"Рассказчик",title:"Твоя комната",text:"Ты просыпаешься в своей личной ячейке Sleep Room — маленькой комнате, которую Murkoff выделила тебе между испытаниями. Осмотрись: можно проверить портрет, кровать, радио и зеркало. Когда будешь готова, нажми на дверь, чтобы выйти в общую Sleep Room. За ней слышна обычная жизнь объекта: шаги реагентов, голоса персонала и далёкий гул вентиляции.\n\nНо взгляд сразу цепляется за стену напротив кровати. Там висит портрет доктора Истермана. Над рамкой аккуратно, почти торжественно, выведено одно слово: DADDY. Это место ты отвела ему сама. Здесь, среди одинаковых ячеек Murkoff, у тебя есть хотя бы один уголок, который рассказывает о тебе больше, чем хотелось бы показывать окружающим.",choices:[{label:"Подольше задержать взгляд на портрете.",next:1,flag:"portrait_first"},{label:"Отвести глаза, привести себя в порядок и выйти.",next:1,flag:"room_first"}]},
-  {chapter:"ПРОЛОГ · СЛУХ",counter:"02 / 16",visual:"КОМНАТА ОТДЫХА · БАЗА РЕАГЕНТОВ",type:"base",speaker:"Рассказчик",title:"Имя, которое не должно было прозвучать",text:"На базе реагентов редко говорят о сотрудниках Murkoff вслух. Но сегодня в комнате отдыха кто-то произносит знакомую фамилию: Истерман.\n\nПо обрывкам разговора ты узнаёшь, что его перевели в Mount Massive Asylum — психиатрическую лечебницу, которая принадлежит Murkoff. Она всё ещё работает. Там есть персонал, охрана и пациенты. И, судя по слухам, попасть туда почти невозможно.",choices:[{label:"Выяснить, как добраться до Маунт-Мэссив.",next:2,flag:"curious"},{label:"Сначала узнать, зачем его туда перевели.",next:3,flag:"cautious"}]},
-  {chapter:"ПРОЛОГ · СЛУХ",counter:"03 / 16",visual:"БАЗА РЕАГЕНТОВ · ОБЪЯВЛЕНИЕ",type:"base",speaker:"Реагент",title:"Маршрут существует",text:"Один из реагентов рассказывает, что некоторые испытания проходят в транспортном секторе, связанном с объектами Murkoff. Шаттл доставляет участников к месту проведения программы — и иногда маршрут проходит совсем рядом с Маунт-Мэссив.\n\nЭто не свободный транспорт. На шаттл допускают только тех, кого внесли в список отправки.",choices:[{label:"Попытаться попасть в ближайшую отправку.",next:4,flag:"shuttle_plan"},{label:"Расспросить о маршруте подробнее.",next:5,flag:"route_info"}]},
-  {chapter:"ПРОЛОГ · СЛУХ",counter:"03 / 16",visual:"БАЗА РЕАГЕНТОВ · ТИХИЙ УГОЛ",type:"base",speaker:"Рассказчик",title:"Почему именно он?",text:"Никто не знает точной причины перевода. Одни говорят, что Истерман нужен для консультаций, другие — что он сам стал неудобен Murkoff.\n\nТы не можешь проверить ни одну из версий. Но теперь знаешь главное: он в Маунт-Мэссив, и шаттл может стать единственным шансом добраться до него.",choices:[{label:"Искать способ попасть в список отправки.",next:4,flag:"determined"},{label:"Запомнить всё и не привлекать внимания.",next:5,flag:"careful"}]},
-  {chapter:"ПРОЛОГ · ОТПРАВКА",counter:"04 / 16",visual:"ТРАНСПОРТНЫЙ СЕКТОР · ШАТТЛ",type:"shuttle",speaker:"Динамик",title:"Посадка на испытание",text:"Вызов на отправку приходит неожиданно быстро. На табло — номер программы и время посадки. Ты понимаешь, что это твой шанс.\n\nШаттл совсем не похож на обычный поезд: тесная транспортная капсула, приглушённый свет, металлические двери и места для реагентов. В документах маршрут обозначен как служебная доставка к испытательному объекту.",choices:[{label:"Зайти вместе с остальными реагентами.",next:6,flag:"blended_in"},{label:"Проверить обозначение маршрута перед посадкой.",next:7,flag:"route_checked"}]},
-  {chapter:"ПРОЛОГ · ОТПРАВКА",counter:"04 / 16",visual:"ТРАНСПОРТНЫЙ СЕКТОР · ТАБЛО",type:"shuttle",speaker:"Рассказчик",title:"Слишком знакомое название",text:"На служебном табло среди кодов объектов мелькает обозначение Mount Massive. Оно исчезает почти сразу, но сомнений нет: это та самая лечебница.\n\nТы понимаешь, что отправка может привести тебя туда. Или, по крайней мере, достаточно близко, чтобы найти путь внутрь.",choices:[{label:"Не упускать этот шанс.",next:6,flag:"focused"},{label:"Сохранить обозначение в памяти и вести себя обычно.",next:6,flag:"subtle"}]},
-  {chapter:"ПРОЛОГ · ОТПРАВКА",counter:"05 / 16",visual:"ШАТТЛ · ВНУТРИ",type:"shuttle",speaker:"Рассказчик",title:"За закрытыми дверями",text:"Двери шаттла смыкаются. Несколько реагентов молча занимают места. Никто не задаёт вопросов о пункте назначения.\n\nКапсула приходит в движение. За узким окном сменяются бетонные стены и технические огни. Ты едешь не ради испытания. Ты едешь за Истерманом.",choices:[{label:"Сидеть тихо и наблюдать.",next:8,flag:"observant"},{label:"Попытаться расслышать разговор сопровождающих.",next:8,flag:"listening"}]},
-  {chapter:"ПРОЛОГ · ОТПРАВКА",counter:"06 / 16",visual:"ШАТТЛ · ПРИБЫТИЕ",type:"shuttle",speaker:"Сопровождающий",title:"Не тот пункт назначения",text:"— Прибытие через минуту. Оставайтесь на местах до открытия дверей.\n\nНа панели загорается название Mount Massive. Один из сопровождающих замечает, что ты смотришь на экран, и закрывает его ладонью.\n\n— Не ваша программа. Не задавайте вопросов.",choices:[{label:"Сделать вид, что ничего не заметила.",next:9,flag:"quiet"},{label:"Запомнить реакцию сопровождающего.",next:9,flag:"suspicious"}]},
-  {chapter:"АКТ I · МАУНТ-МЭССИВ",counter:"07 / 16",visual:"MOUNT MASSIVE · ПРИЁМНЫЙ ДВОР",type:"asylum",speaker:"Рассказчик",title:"Лечебница ещё жива",text:"Двери открываются. Перед тобой Mount Massive Asylum — большое, ухоженное здание за ограждением. Свет горит в окнах, у входа дежурит охрана, по двору движется медицинский персонал.\n\nЭто не заброшенная руина. Лечебница работает. Здесь принимают пациентов, ведут документацию и тщательно следят за порядком. И где-то внутри находится Истерман.",choices:[{label:"Держаться рядом с сопровождающими.",next:10,flag:"with_staff"},{label:"Осмотреть двор и входы, прежде чем двигаться.",next:11,flag:"scout"}]},
-  {chapter:"АКТ I · МАУНТ-МЭССИВ",counter:"08 / 16",visual:"MOUNT MASSIVE · КОРИДОР",type:"asylum",speaker:"Сотрудник",title:"Здесь не место для прогулок",text:"Сотрудник в форме проверяет документы прибывших. Он не выглядит удивлённым твоим появлением, но задерживает взгляд на твоём пропуске.\n\n— Вас должны были провести в административный блок. Не отходите от группы. В лечебнице сейчас напряжённая обстановка.",choices:[{label:"Спросить, что произошло.",next:12,flag:"asked"},{label:"Кивнуть и запомнить направление к административному блоку.",next:12,flag:"compliant"}]},
-  {chapter:"АКТ I · МАУНТ-МЭССИВ",counter:"09 / 16",visual:"MOUNT MASSIVE · СЛУЖЕБНЫЙ ПРОХОД",type:"asylum",speaker:"Рассказчик",title:"Первый тревожный звук",text:"Из глубины здания доносится металлический грохот. Персонал переглядывается. Где-то хлопает дверь, затем звучит короткий сигнал тревоги.\n\nОдин из сотрудников торопливо говорит по рации: «Проверьте восточное крыло. Пост охраны уже предупреждён». Тебе становится ясно: внутри что-то пошло не так.",choices:[{label:"Остаться с персоналом и выяснить обстановку.",next:13,flag:"stay_staff"},{label:"Отойти в сторону, пока все отвлечены.",next:14,flag:"slip_away"}]},
-  {chapter:"АКТ II · НАРУШЕНИЕ РЕЖИМА",counter:"10 / 16",visual:"ВОСТОЧНОЕ КРЫЛО · ТРЕВОГА",type:"danger",speaker:"Голос по громкой связи",title:"Пациенты вышли из отделения",text:"Объявление звучит сухо и без подробностей: «В восточном крыле зафиксировано нарушение режима. Персоналу следовать указаниям охраны. Посетителям оставаться в безопасных зонах».\n\nТы замечаешь, как сотрудники спешно закрывают двери отделения. Часть пациентов уже покинула палаты. Их присутствие теперь чувствуется во всём здании.",choices:[{label:"Найти укрытие и переждать суматоху.",next:15,flag:"hide"},{label:"Попытаться пройти дальше, пока коридор не перекрыли.",next:15,flag:"move"}]},
-  {chapter:"АКТ II · НАРУШЕНИЕ РЕЖИМА",counter:"11 / 16",visual:"MOUNT MASSIVE · КОРИДОРЫ",type:"danger",speaker:"Рассказчик",title:"Охрана тоже ищет тебя",text:"Ты оказываешься не там, где должна быть. Охрана проверяет коридоры и требует, чтобы все посторонние вернулись в назначенные зоны.\n\nТеперь опасность исходит не только от сбежавших пациентов. Если тебя задержат, объяснить, зачем ты приехала, будет непросто.",choices:[{label:"Спрятаться и дождаться, пока патруль пройдёт.",next:15,flag:"hide_guard"},{label:"Сменить направление и рискнуть добраться до лестницы.",next:15,flag:"run_guard"}]},
-  {chapter:"АКТ II · НАРУШЕНИЕ РЕЖИМА",counter:"12 / 16",visual:"MOUNT MASSIVE · ТИХИЙ ПОСТ",type:"danger",speaker:"Рассказчик",title:"Никому нельзя доверять",text:"В суматохе ты замечаешь пациента в конце коридора. Он растерян, дезориентирован и явно не понимает, что происходит. За ним появляются сотрудники охраны.\n\nТы не знаешь, кто из встреченных людей опасен, кто напуган, а кто просто выполняет приказ. Но оставаться на виду становится всё рискованнее.",choices:[{label:"Уйти в ближайшую открытую зону и скрыться из поля зрения.",next:15,flag:"conceal"},{label:"Отступить к служебной лестнице.",next:15,flag:"stairs"}]},
-  {chapter:"АКТ III · ПОИСК",counter:"13 / 16",visual:"СЛУЖЕБНАЯ ЛЕСТНИЦА",type:"danger",speaker:"Рассказчик",title:"Между двумя угрозами",text:"Тревога разносится по этажам. За одной дверью слышны голоса пациентов, в другом конце коридора переговаривается охрана. Ты вынуждена двигаться осторожно, прятаться, пережидать опасные моменты и иногда бросаться бежать, когда другого выхода нет.\n\nНа стене ты находишь указатель административного крыла. Это направление может привести к документам о переводе Истермана.",choices:[{label:"Продолжить путь к административному крылу.",next:15,flag:"admin_route"},{label:"Сначала найти место, где можно перевести дух.",next:15,flag:"rest"}]},
-  {chapter:"АКТ III · ПОИСК",counter:"14 / 16",visual:"АДМИНИСТРАТИВНОЕ КРЫЛО",type:"asylum",speaker:"Рассказчик",title:"Фамилия в журнале",text:"В оставленном без присмотра помещении ты находишь журнал перемещений. Среди служебных записей есть фамилия Истермана и отметка о переводе в отдельную часть лечебницы.\n\nНо рядом стоит ещё одна подпись — Алиса Авельянос. Её имя встречается в документах слишком часто, чтобы это было случайностью.",choices:[{label:"Запомнить расположение крыла Истермана.",next:15,flag:"eastman_location"},{label:"Забрать сведения и продолжить искать.",next:15,flag:"records"}]},
-  {chapter:"АКТ III · КОНЕЦ ГЛАВЫ",counter:"16 / 16",visual:"MOUNT MASSIVE · ЗАКРЫТОЕ КРЫЛО",type:"asylum",speaker:"Рассказчик",title:"Он действительно здесь",text:"За закрытой дверью находится нужное крыло. На табличке — служебный номер, а в журнале доступа снова встречается фамилия Истермана.\n\nС другой стороны коридора слышны шаги охраны. Где-то неподалёку кричит пациент. Ты добралась до следа, который искала, но теперь выбраться из этой части здания будет непросто.\n\nИ ещё одно: на внутреннем телефоне мигает вызов от Алисы Авельянос.",choices:[],ending:true}
+  {
+    chapter:"ИСПЫТАНИЕ КОЙЛА", label:"POLICE STATION · CHECKPOINT", speaker:"Рассказчик", title:"Обычный день в испытании",
+    text:"Сирена давно стихла, но напряжение никуда не исчезло. Ты стоишь в коридоре полицейского участка, который Murkoff превратила в очередную декорацию для испытания. На стене мигает тусклая лампа, где-то за дверью гремит металл.\n\nЭто испытание Койла. Ты уже знаешь правила: выполнять задания, слушать объявления и не тратить силы на лишние вопросы. Сегодня всё должно пройти так же, как сотни предыдущих раз.",
+    choices:[{label:"Осмотреться и проверить, куда идти дальше.",next:1,flag:"observant"},{label:"Не задерживаться и следовать указателям.",next:1,flag:"focused"}]
+  },
+  {
+    chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · BRIEFING",speaker:"Голос по громкой связи",title:"Инструктаж",
+    text:"Динамик над дверью оживает с сухим треском.\n\n— Реагенты, внимание. Испытание продолжается. Следуйте обозначениям на стенах и выполняйте инструкции программы. За неподчинение предусмотрены дисциплинарные меры.\n\nТы поправляешь ремень сумки и направляешься к следующей двери. Ничего необычного. Просто ещё один день в Sinyala.",
+    choices:[{label:"Подтвердить готовность и продолжить.",next:2,flag:"ready"},{label:"Молча дождаться окончания объявления.",next:2,flag:"patient"}]
+  },
+  {
+    chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · TASK AREA",speaker:"Рассказчик",title:"Работа есть работа",
+    text:"За дверью начинается очередная часть задания. Помещение выглядит как кабинет участка: металлические столы, папки, старый монитор и холодный свет ламп. На стене висит табличка с номером сектора.\n\nТы выполняешь то, что от тебя требуют, стараясь не думать о том, сколько ещё продлится испытание. Остальные реагенты заняты своими задачами. Никто не разговаривает без необходимости.",
+    choices:[{label:"Спокойно закончить свою часть задания.",next:3,flag:"steady"},{label:"Помочь соседнему реагенту, если это разрешено.",next:3,flag:"helpful"}]
+  },
+  {
+    chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · ANNOUNCEMENT",speaker:"Динамик",title:"Голос Койла",
+    text:"Из динамиков раздаётся знакомый голос Койла. В нём слышится показная бодрость, от которой по спине пробегает неприятный холодок.\n\n— Ну что, закончили там? Не заставляйте меня ждать. У нас ещё целый список дел!\n\nРеагенты ускоряются. Ты тоже возвращаешься к заданию. Испытание идёт своим чередом — шумно, неприятно, но пока без сюрпризов.",
+    choices:[{label:"Закончить задание вместе с остальными.",next:4,flag:"completed_task"},{label:"Сосредоточиться и не отвлекаться на голос.",next:4,flag:"calm"}]
+  },
+  {
+    chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · END OF ROUND",speaker:"Рассказчик",title:"Конец раунда",
+    text:"Последний сигнал возвещает об окончании этапа. Ты отходишь от рабочего места и переводишь дыхание. Испытание Койла продолжается по расписанию, а впереди, вероятно, ещё несколько заданий.\n\nПока это просто очередное прохождение программы. Ты не знаешь, что именно изменится после сегодняшнего испытания. И уж точно не представляешь, насколько далеко всё это однажды заведёт.",
+    choices:[],ending:true
+  }
 ];
-
-let currentScene = 0;
-let selectedChoice = null;
-let soundOn = false;
-const $ = id => document.getElementById(id);
-const screens = ["title-screen","story-screen","pause-screen"];
-function showScreen(id){screens.forEach(screen=>$(screen).classList.toggle("active",screen===id));}
-function toast(message){const node=$("toast");node.textContent=message;node.classList.add("show");window.clearTimeout(toast.timer);toast.timer=window.setTimeout(()=>node.classList.remove("show"),1900);}
+let currentScene=0, selectedChoice=null;
+const $=id=>document.getElementById(id);
+const screens=["title-screen","story-screen","pause-screen"];
+function showScreen(id){screens.forEach(x=>$(x).classList.toggle("active",x===id));}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch{return null}}
 function updateContinue(){$("continue-button").hidden=!readSave();}
-function saveGame(){const previous=readSave()||{};localStorage.setItem(SAVE_KEY,JSON.stringify({...previous,scene:currentScene,updated:Date.now()}));updateContinue();toast("Прогресс сохранён");}
-
-let roomFrame = 0;
-let roomCanvas = null;
-let roomContext = null;
-let roomPlayer = {x:400,y:365,speed:2.35,dir:0};
-let roomKeys = {};
-let roomTouch = {x:0,y:0,active:false};
-let roomNear = null;
-let roomLastTime = 0;
-const roomObjects = [
-  {id:"portrait",x:400,y:145,w:130,h:170,label:"Портрет · DADDY",detail:"Портрет доктора Истермана висит напротив кровати. Над рамкой — DADDY. Ты поправляешь рамку, чтобы она висела ровно."},
-  {id:"bed",x:235,y:340,w:230,h:170,label:"Кровать",detail:"Узкая металлическая кровать застелена тёмным покрывалом. На подушке сидит плюшевый медвежонок."},
-  {id:"radio",x:380,y:275,w:95,h:75,label:"Радио",detail:"Старое радио тихо шипит. Между помехами слышны обрывки объявления о распорядке дня."},
-  {id:"mirror",x:525,y:260,w:80,h:170,label:"Зеркало",detail:"В треснувшем зеркале отражается небольшая комната и ты сама. Утро на объекте Murkoff кажется почти обычным."},
-  {id:"door",x:725,y:260,w:110,h:220,label:"Дверь",detail:"Ты открываешь тяжёлую дверь своей ячейки и выходишь в общую Sleep Room."}
-];
-function visualMarkup(type){
-  if(type==="cell") return '<div class="walk-room"><img class="room-background" src="./file_00000000fc308211878285ae9ebb3cbf.png" alt="" draggable="false"><canvas id="room-canvas" aria-label="Комната героини, вид сверху"></canvas><div class="room-top-hud"><span>ЛИЧНАЯ ЯЧЕЙКА · SLEEP ROOM</span><button id="room-pause" type="button">Ⅱ</button></div><div class="room-interaction" id="room-interaction" hidden><span id="room-interaction-label"></span><button id="room-interact" type="button">Осмотреть</button></div><div class="touch-controls" id="touch-controls"><div class="touch-pad"><button data-dir="up" aria-label="Вверх">▲</button><div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div></div><span>ДВИЖЕНИЕ</span></div><div class="room-hint">WASD / стрелки · Подойди к предмету и нажми «Осмотреть»</div></div>';
-  const common='<span class="visual-note" id="visual-note"></span>';
-  if(type==="shuttle")return '<div class="shuttle-shell"><div class="shuttle-window"></div><div class="shuttle-seat one"></div><div class="shuttle-seat two"></div><div class="shuttle-light"></div></div>'+common;
-  if(type==="base")return '<div class="base-room"><div class="base-screen"></div><div class="base-bench"></div><div class="base-light"></div></div>'+common;
-  if(type==="asylum")return '<div class="asylum-hall"><div class="asylum-door"></div><div class="asylum-lamp"></div><div class="asylum-window"></div></div>'+common;
-  if(type==="danger")return '<div class="danger-hall"><div class="red-light"></div><div class="danger-door"></div><div class="shadow"></div></div>'+common;
-  return '<div class="asylum-hall"><div class="asylum-door"></div><div class="asylum-lamp"></div></div>'+common;
-}
-function drawRoom(){
-  if(!roomContext||!roomCanvas)return;
-  const c=roomContext;
-  c.clearRect(0,0,800,500);
-  // Персонаж рисуется отдельным слоем поверх иллюстрированного фона.
-  c.save();
-  c.translate(roomPlayer.x,roomPlayer.y);
-  c.fillStyle="#08080a99";c.beginPath();c.ellipse(0,19,18,8,0,0,Math.PI*2);c.fill();
-  // ноги
-  c.fillStyle="#17151a";c.fillRect(-9,10,7,19);c.fillRect(3,10,7,19);
-  // корпус и одежда
-  c.fillStyle="#29242a";c.beginPath();c.roundRect(-13,-14,26,31,6);c.fill();
-  c.fillStyle="#625052";c.beginPath();c.moveTo(-10,-12);c.lineTo(0,-6);c.lineTo(10,-12);c.lineTo(8,12);c.lineTo(-8,12);c.closePath();c.fill();
-  // руки
-  c.strokeStyle="#b99d8d";c.lineWidth=5;c.lineCap="round";
-  c.beginPath();c.moveTo(-11,-7);c.lineTo(-16,8);c.moveTo(11,-7);c.lineTo(16,8);c.stroke();
-  // голова и волосы
-  c.fillStyle="#c5a995";c.beginPath();c.ellipse(0,-23,9,11,0,0,Math.PI*2);c.fill();
-  c.fillStyle="#392e30";c.beginPath();c.arc(0,-27,10,Math.PI,Math.PI*2);c.lineTo(9,-21);c.quadraticCurveTo(0,-25,-9,-20);c.closePath();c.fill();
-  c.restore();
-  if(roomNear){const o=roomObjects.find(x=>x.id===roomNear);if(o){c.strokeStyle="#e4c6a0";c.lineWidth=2;c.setLineDash([7,5]);c.strokeRect(o.x-o.w/2-5,o.y-o.h/2-5,o.w+10,o.h+10);c.setLineDash([]);}}
-}
-function roomDistance(o){return Math.hypot(roomPlayer.x-o.x,roomPlayer.y-o.y);}
-function updateRoomInteraction(){
-  roomNear=null;
-  for(const o of roomObjects){if(roomDistance(o)<Math.max(o.w,o.h)*.78+68){roomNear=o.id;break;}}
-  const panel=$("room-interaction");
-  if(panel){panel.hidden=!roomNear;if(roomNear){$("room-interaction-label").textContent=roomObjects.find(o=>o.id===roomNear).label;}}
-}
-function interactRoom(){
-  if(!roomNear){toast("Подойди ближе к предмету");return;}
-  const o=roomObjects.find(x=>x.id===roomNear);
-  if(o.id==="door"){
-    const saved=readSave()||{};saved.scene=1;saved.flags=[...(saved.flags||[]),"left_personal_cell"];saved.updated=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(saved));updateContinue();cancelAnimationFrame(roomFrame);renderScene(1);return;
-  }
-  toast(o.detail);
-}
-function roomLoop(time){
-  const dt=Math.min(32,time-roomLastTime||16);roomLastTime=time;
-  let dx=0,dy=0;
-  if(roomKeys.ArrowUp||roomKeys.w||roomKeys.W||roomTouch.up)dy--;
-  if(roomKeys.ArrowDown||roomKeys.s||roomKeys.S||roomTouch.down)dy++;
-  if(roomKeys.ArrowLeft||roomKeys.a||roomKeys.A||roomTouch.left)dx--;
-  if(roomKeys.ArrowRight||roomKeys.d||roomKeys.D||roomTouch.right)dx++;
-  if(dx&&dy){dx*=.707;dy*=.707;}
-  const step=roomPlayer.speed*dt/16;
-  roomPlayer.x=Math.max(38,Math.min(762,roomPlayer.x+dx*step));
-  roomPlayer.y=Math.max(270,Math.min(470,roomPlayer.y+dy*step));
-  updateRoomInteraction();drawRoom();
-  roomFrame=requestAnimationFrame(roomLoop);
-}
-function mountRoom(){
-  cancelAnimationFrame(roomFrame);
-  roomPlayer={x:400,y:430,speed:2.35,dir:0};roomKeys={};roomTouch={};
-  roomCanvas=$("room-canvas");roomContext=roomCanvas.getContext("2d");
-  const resize=()=>{const rect=roomCanvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);roomCanvas.width=Math.round(rect.width*dpr);roomCanvas.height=Math.round(rect.height*dpr);roomContext.setTransform(roomCanvas.width/800,0,0,roomCanvas.height/500,0,0);};
-  resize();window.addEventListener("resize",resize,{passive:true});
-  window.onkeydown=e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();roomKeys[e.key]=true;};
-  window.onkeyup=e=>{roomKeys[e.key]=false;};
-  $("room-interact").onclick=interactRoom;
-  $("room-pause").onclick=()=>{cancelAnimationFrame(roomFrame);showScreen("pause-screen");};
-  document.querySelectorAll("[data-dir]").forEach(btn=>{
-    const dir=btn.dataset.dir;
-    const set=(value)=>{roomTouch[dir]=value;};
-    btn.onpointerdown=e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);set(true);};
-    btn.onpointerup=()=>set(false);btn.onpointercancel=()=>set(false);btn.onlostpointercapture=()=>set(false);
-  });
-  updateRoomInteraction();roomFrame=requestAnimationFrame(roomLoop);
-}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1800);}
+function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify({scene:currentScene,updated:Date.now()}));updateContinue();$("save-status").textContent="СОХРАНЕНО";if(showMessage)toast("Прогресс сохранён");}
 function renderScene(index){
-  cancelAnimationFrame(roomFrame);
   currentScene=Math.max(0,Math.min(index,scenes.length-1));
-  const scene=scenes[currentScene];
-  $("chapter-label").textContent=scene.chapter;
-  $("scene-counter").textContent=scene.counter;
-  $("speaker").textContent=scene.speaker;
-  $("dialogue-title").textContent=scene.title;
-  $("dialogue-text").textContent=scene.text;
-  const visual=$("scene-visual");visual.className="scene-visual "+scene.type;visual.innerHTML=visualMarkup(scene.type);
-  const note=$("visual-note");if(note)note.textContent=scene.visual;
-  const panel=document.querySelector(".dialogue-panel");
-  if(scene.type==="cell"){
-    panel.hidden=true;visual.classList.add("walkable-scene");showScreen("story-screen");mountRoom();return;
-  }
-  panel.hidden=false;
-  const choices=$("choices");choices.innerHTML="";selectedChoice=null;
-  scene.choices.forEach(choice=>{
-    const button=document.createElement("button");button.className="choice-button";button.type="button";button.textContent=choice.label;
-    button.addEventListener("click",()=>{selectedChoice=choice;[...choices.children].forEach(el=>el.classList.remove("selected"));button.classList.add("selected");$("next-button").textContent="Выбрать →";});
-    choices.appendChild(button);
-  });
-  $("next-button").hidden=scene.ending;
-  if(scene.ending){const done=document.createElement("button");done.className="choice-button";done.textContent="Вернуться в главное меню";done.addEventListener("click",()=>showScreen("title-screen"));choices.appendChild(done);}
-  else $("next-button").textContent="Далее →";
-  showScreen("story-screen");
+  const s=scenes[currentScene];selectedChoice=null;
+  $("chapter-label").textContent=s.chapter;$("stage-label").textContent=s.label;
+  $("speaker").textContent=s.speaker.toUpperCase();$("scene-counter").textContent=String(currentScene+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");
+  $("dialogue-title").textContent=s.title;$("dialogue-text").textContent=s.text;
+  $("choices").innerHTML="";
+  s.choices.forEach(choice=>{const b=document.createElement("button");b.className="choice";b.textContent=choice.label;b.addEventListener("click",()=>{selectedChoice=choice;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next-button").innerHTML="Выбрать <span>→</span>";});$("choices").appendChild(b);});
+  $("next-button").hidden=s.ending;
+  if(s.ending){const b=document.createElement("button");b.className="choice";b.textContent="Вернуться в главное меню";b.addEventListener("click",()=>showScreen("title-screen"));$("choices").appendChild(b);}
+  $("next-button").innerHTML="Продолжить <span>→</span>";
+  $("stage").className="stage "+(currentScene===3?"stage-alert":"");
+  $("other-character").classList.toggle("hidden",currentScene!==3);
+  showScreen("story-screen");saveGame(false);
 }
-function startGame(){localStorage.removeItem(SAVE_KEY);updateContinue();renderScene(0);}
-function continueGame(){const save=readSave();renderScene(save?.scene??0);}
+function startGame(){localStorage.removeItem(SAVE_KEY);renderScene(0);}
+function continueGame(){renderScene(readSave()?.scene??0);}
 $("start-button").addEventListener("click",startGame);
 $("continue-button").addEventListener("click",continueGame);
-$("next-button").addEventListener("click",()=>{
-  const scene=scenes[currentScene];
-  if(scene.choices.length&&!selectedChoice){toast("Сначала выбери ответ");return;}
-  if(selectedChoice){
-    const save=readSave()||{};save.flags=[...(save.flags||[]),selectedChoice.flag];save.scene=selectedChoice.next;save.updated=Date.now();
-    localStorage.setItem(SAVE_KEY,JSON.stringify(save));renderScene(selectedChoice.next);
-  }else renderScene(Math.min(currentScene+1,scenes.length-1));
-});
-$("save-button").addEventListener("click",saveGame);
-$("pause-save-button").addEventListener("click",saveGame);
+$("next-button").addEventListener("click",()=>{const s=scenes[currentScene];if(s.choices.length&&!selectedChoice){toast("Сначала выбери вариант");return;}renderScene(selectedChoice?selectedChoice.next:Math.min(currentScene+1,scenes.length-1));});
+$("save-button").addEventListener("click",()=>saveGame(true));
 $("menu-button").addEventListener("click",()=>showScreen("pause-screen"));
-$("resume-button").addEventListener("click",()=>{showScreen("story-screen");if(currentScene===0)mountRoom();});
+$("resume-button").addEventListener("click",()=>showScreen("story-screen"));
 $("pause-menu-button").addEventListener("click",()=>showScreen("title-screen"));
-$("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);updateContinue();toast("Прогресс сброшен");}});
-$("sound-toggle").addEventListener("click",()=>{soundOn=!soundOn;$("sound-toggle").textContent=soundOn?"♫":"♪";$("sound-toggle").setAttribute("aria-label",soundOn?"Звук включён":"Звук выключен");toast("Звуковое оформление добавим позже");});
+$("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);updateContinue();renderScene(0);}});
 updateContinue();
