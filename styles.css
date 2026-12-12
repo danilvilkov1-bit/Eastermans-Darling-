@@ -83,3 +83,26 @@ h1 em{font-weight:400;color:#c5a0a5}
 .danger-door{position:absolute;right:16%;bottom:0;width:24%;height:72%;border:2px solid #59464f;background:linear-gradient(90deg,#17131a,#30232b,#17131a)}
 .red-light{position:absolute;top:0;left:43%;width:14%;height:75%;background:#a33f4b33;filter:blur(22px)}
 .shadow{position:absolute;left:29%;bottom:0;width:12%;height:52%;background:linear-gradient(#17131a,#08070b);clip-path:polygon(35% 0,70% 8%,100% 38%,85% 100%,10% 100%,0 40%);opacity:.7}
+
+/* Alpha 4 — личная ячейка героини в Sleep Room */
+.scene-visual.cell{height:clamp(245px,42vh,350px);background:#17141b;perspective:700px}
+.sleep-cell{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#39323a 0%,#29232c 62%,#17141a 63%,#100e13 100%)}
+.cell-wall{position:absolute;inset:0 0 28%;background:linear-gradient(90deg,#29232c,#403640 50%,#28212b);border-bottom:5px solid #17131a}
+.cell-wall:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff0b}
+.cell-ceiling-light{position:absolute;z-index:2;top:0;left:38%;width:24%;height:9px;background:#d6c6b6;box-shadow:0 0 25px 9px #d6c6b633}
+.daddy-word{position:absolute;z-index:2;top:10%;left:50%;transform:translateX(-50%);font:700 clamp(17px,5vw,25px)/1 Georgia,serif;letter-spacing:.22em;color:#d7c0bb;text-shadow:0 2px 7px #000;white-space:nowrap}
+.eastman-frame{position:absolute;z-index:2;top:22%;left:50%;transform:translateX(-50%);width:clamp(92px,27%,142px);height:45%;padding:7px;background:linear-gradient(135deg,#a58a68,#4c3a31 45%,#b69b75);box-shadow:0 5px 18px #000b}
+.portrait-mat{height:100%;position:relative;overflow:hidden;background:linear-gradient(180deg,#c2b6a7,#82736d 52%,#29252a);border:5px solid #282128}
+.portrait-head{position:absolute;top:13%;left:34%;width:33%;height:34%;border-radius:48% 48% 42% 42%;background:linear-gradient(90deg,#3c3434,#b5a08e 48%,#4b4140);box-shadow:0 0 0 5px #42383a}
+.portrait-body{position:absolute;bottom:-10%;left:16%;width:68%;height:55%;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);background:linear-gradient(90deg,#1c2025,#45434a 50%,#171b20)}
+.portrait-label{position:absolute;z-index:2;bottom:4px;left:0;right:0;text-align:center;font:8px Georgia,serif;letter-spacing:.12em;color:#e2d7c9}
+.cell-bed{position:absolute;z-index:3;bottom:8%;left:8%;width:62%;height:27%;background:linear-gradient(180deg,#77717a,#39313d);border:3px solid #665761;box-shadow:0 8px 15px #0009;transform:skewY(-3deg)}
+.bed-pillow{position:absolute;top:8%;left:8%;width:28%;height:30%;border-radius:5px;background:#c5b9b1;box-shadow:inset 0 -5px #8f8180}
+.bed-blanket{position:absolute;top:35%;left:0;right:0;bottom:0;background:linear-gradient(135deg,#51434e,#2d2933);border-top:2px solid #9a8790}
+.cell-nightstand{position:absolute;z-index:4;bottom:8%;right:8%;width:20%;height:27%;background:linear-gradient(90deg,#4a3c3c,#77605a,#3a3034);border:2px solid #8b7067;box-shadow:0 8px 14px #0009}
+.cell-radio{position:absolute;top:12%;left:17%;width:66%;height:27%;background:#24242a;border:2px solid #6b6266}
+.cell-radio:after{content:"";position:absolute;left:12%;right:12%;top:40%;height:2px;background:#9d8b79;box-shadow:0 5px #52494c}
+.cell-drawer{position:absolute;top:52%;left:12%;right:12%;height:24%;border:1px solid #a48a7e}
+.cell-mirror{position:absolute;z-index:2;right:9%;top:20%;width:13%;height:34%;border:5px solid #64545a;border-radius:48% 48% 3px 3px;background:linear-gradient(120deg,#8b9290,#323943 60%,#a2a19a);box-shadow:0 0 10px #0008}
+.cell-floor{position:absolute;bottom:0;left:0;right:0;height:9%;background:repeating-linear-gradient(90deg,#211d24 0 28px,#302a32 29px 31px)}
+@media(max-height:650px){.scene-visual.cell{height:230px}}
