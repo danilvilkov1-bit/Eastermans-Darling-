@@ -305,9 +305,9 @@ const scenes = [
     chapter:"ГЛАВА 10 · ПЕРЕСЕЧЕНИЕ",label:"CONTROL ROOM",speaker:"Алиса Авельянос",title:"Всё было рассчитано",
     text:"Служебный экран переключается на внутренний канал. На нём появляется только тёмный силуэт Алисы в синем костюме; лицо остаётся вне света.\n\n— Хватит делать вид, что это случайность. Murkoff знала, что ты ищешь его. Им нужно было посмотреть, что ты выберешь: послушание, бегство или попытку добраться до человека, от которого зависишь.\n\nИстерман резко закрывает окно связи.\n\n— Алиса не знает всех обстоятельств.\n\n— Но она знает достаточно, — отвечает Вика.\n\nОн не отрицает существование программы наблюдения. Вместо этого объясняет, что часть решений принималась выше его уровня, а часть — с его согласия. Он не снимает с себя ответственности и не просит Вику поверить ему на слово.",
     choices:[
-      {label:"Потребовать от Истермана назвать свою роль без оправданий.",next:47,flag:"eastmanAdmittedRole",effects:{trust:2,independence:3}},
-      {label:"Спросить Алису, какие документы она скрыла.",next:47,flag:"questionedAlice",effects:{evidence:3,trust:-1}},
-      {label:"Сосредоточиться на том, как остановить протокол Murkoff.",next:47,flag:"focusedOnProtocol",effects:{composure:2,independence:2}}
+      {label:"Потребовать от Истермана назвать свою роль без оправданий.",next:47,flag:"eastmanAdmittedRole",flags:["experimentExposed"],effects:{trust:2,independence:3}},
+      {label:"Спросить Алису, какие документы она скрыла.",next:47,flag:"questionedAlice",flags:["experimentExposed"],effects:{evidence:3,trust:-1}},
+      {label:"Сосредоточиться на том, как остановить протокол Murkoff.",next:47,flag:"focusedOnProtocol",flags:["experimentExposed"],effects:{composure:2,independence:2}}
     ]
   },
   {
@@ -421,7 +421,7 @@ function renderScene(index){
       {label:"Принять исход, в котором Murkoff сохранила контроль.",next:56},
       {label:"Остаться рядом с Истерманом уже не как подопечная.",next:57,requires:{trust:40,independence:65,attachment:45,evidence:10,flag:"powerRelationEnded"}}
     ];
-    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v))};
+    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
     if(!s.choices.length)s.choices=[options[3]];
   }
   if(currentScene===12){
