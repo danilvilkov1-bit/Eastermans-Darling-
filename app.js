@@ -421,7 +421,7 @@ function renderScene(index){
       {label:"Принять исход, в котором Murkoff сохранила контроль.",next:56},
       {label:"Остаться рядом с Истерманом уже не как подопечная.",next:57,requires:{trust:40,independence:65,attachment:45,evidence:10,flag:"powerRelationEnded"}}
     ];
-    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
+    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==53||(storyState.independence<=60&&!f.negotiatedPower)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
     if(!s.choices.length)s.choices=[options[3]];
   }
   if(currentScene===12){
