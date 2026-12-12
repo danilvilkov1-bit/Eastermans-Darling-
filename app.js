@@ -45,7 +45,7 @@ function renderScene(index){
   $("next-button").hidden=s.ending;
   if(s.ending){const b=document.createElement("button");b.className="choice";b.textContent="Вернуться в главное меню";b.addEventListener("click",()=>showScreen("title-screen"));$("choices").appendChild(b);}
   $("next-button").innerHTML="Продолжить <span>→</span>";
-  $("stage").className="stage "+(currentScene===3?"stage-alert":"");
+  $("stage").className="stage "+(currentScene===3?"stage-coyle stage-alert":"");
   $("other-character").classList.toggle("hidden",currentScene!==3);
   showScreen("story-screen");saveGame(false);
 }
