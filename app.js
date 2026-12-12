@@ -82,8 +82,14 @@ function renderScene(index){
   $("other-character").classList.toggle("hidden",!s.coyle);
   updateStatus();showScreen("story-screen");saveGame(false);
 }
-function startGame(){localStorage.removeItem(SAVE_KEY);renderScene(0);}
-function continueGame(){renderScene(readSave()?.scene??0);}
+function startGame(){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;renderScene(0);}
+function continueGame(){const data=readSave()||{};health=data.health??100;sanity=data.sanity??100;renderScene(data.scene??0);}
+function applyChoice(choice){
+  health-=choice.damage||0;sanity-=choice.stress||0;updateStatus();
+  if(health<=0){renderScene(8);return;}
+  if(sanity<=0){renderScene(9);return;}
+  renderScene(choice.next);
+}
 $("start-button").addEventListener("click",startGame);
 $("continue-button").addEventListener("click",continueGame);
 $("next-button").addEventListener("click",()=>{const s=scenes[currentScene];if(s.choices.length&&!selectedChoice){toast("Сначала выбери вариант");return;}if(selectedChoice)applyChoice(selectedChoice);else renderScene(Math.min(currentScene+1,scenes.length-1));});
