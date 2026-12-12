@@ -97,5 +97,5 @@ $("save-button").addEventListener("click",()=>saveGame(true));
 $("menu-button").addEventListener("click",()=>showScreen("pause-screen"));
 $("resume-button").addEventListener("click",()=>showScreen("story-screen"));
 $("pause-menu-button").addEventListener("click",()=>showScreen("title-screen"));
-$("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);updateContinue();renderScene(0);}});
+$("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;updateContinue();renderScene(0);}});
 updateContinue();
