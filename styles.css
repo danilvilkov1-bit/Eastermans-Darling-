@@ -53,14 +53,14 @@
 .stage.scene-0 .stage-bg{
   background-image:url("assets/trial_arrival.jpg");
 }
-.stage.scene-3 .stage-bg{
+.stage.scene-2 .stage-bg{
   background-image:url("assets/trial_coyle_appearance.jpg");
+}
+.stage.scene-3 .stage-bg{
+  background-image:url("assets/trial_coyle_room.jpg");
 }
 .stage.scene-6 .stage-bg{
   background-image:url("assets/trial_coyle_chase.jpg");
-}
-.stage.scene-7 .stage-bg{
-  background-image:url("assets/trial_coyle_room.jpg");
 }
 .stage.scene-12 .stage-bg{
   background-image:url("assets/trial_evaluation.jpg");
