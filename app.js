@@ -349,7 +349,8 @@ const scenes = [
     text:"Истерман не обещает Вике, что всё исправит. Он признаёт, что слишком долго считал её перемещения частью управляемого процесса и недооценил, насколько далеко она зайдёт.\n\n— Я могу попытаться оставить вас в защищённой зоне. Но это не будет свободой. И я не стану называть это свободой.\n\nВика впервые слышит от него не распоряжение, а признание границ его возможностей. Он предлагает ей самой решить, уйти ли с документами или остаться до окончания внутренней проверки. Решение остаётся за ней.",
     choices:[
       {label:"Уйти самостоятельно, не принимая его защиту.",next:52,flag:"choseIndependence",flags:["powerRelationEnded"],effects:{independence:4,trust:2}},
-      {label:"Остаться на время проверки, но только по собственному решению.",next:52,flag:"choseToStay",flags:["powerRelationEnded"],effects:{attachment:2,trust:3}}
+      {label:"Остаться на время проверки, но только по собственному решению.",next:52,flag:"choseToStay",flags:["powerRelationEnded"],effects:{attachment:2,trust:3}},
+       {label:"Вернуться к прежнему порядку и сохранить статус подопечной.",next:52,flag:"preservedOldOrder",effects:{attachment:3,murkoffLoyalty:2,trust:1}}
     ]
   },
   {
@@ -415,13 +416,13 @@ function renderScene(index){
   if(currentScene===52){
     const f=storyState.flags;
     const options=[
-      {label:"Остаться в прежней системе рядом с Истерманом.",next:53,requires:{attachment:70,murkoffLoyalty:45,notFlag:"escapedMurkoff"}},
+      {label:"Остаться в прежней системе рядом с Истерманом.",next:53,requires:{attachment:70,murkoffLoyalty:45,flag:"preservedOldOrder"}},
       {label:"Уйти из Murkoff с доказательствами.",next:54,requires:{independence:60,evidence:12,flag:"escapedMurkoff"}},
       {label:"Занять собственное место внутри системы.",next:55,requires:{independence:65,evidence:15,murkoffLoyalty:40,flag:"negotiatedPower"}},
       {label:"Принять исход, в котором Murkoff сохранила контроль.",next:56},
       {label:"Остаться рядом с Истерманом уже не как подопечная.",next:57,requires:{trust:40,independence:65,attachment:45,evidence:10,flag:"powerRelationEnded"}}
     ];
-    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==53||(storyState.independence<=60&&!f.negotiatedPower&&!f.powerRelationEnded)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
+    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v)).filter(c=>c.next!==56||storyState.evidence<12||storyState.independence<60||!!f.gaveRecordsToAlice).filter(c=>c.next!==57||!!f.choseToStay&&!!f.experimentExposed)};
     if(!s.choices.length)s.choices=[options[3]];
   }
   if(currentScene===12){
