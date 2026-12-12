@@ -47,3 +47,21 @@
 @keyframes status-pulse{from{opacity:.65}to{opacity:1}}
 @media(max-width:700px){.status-panel{gap:12px;padding:6px 10px}.status-heading{font-size:8px;letter-spacing:.12em}.status-heading b{font-size:10px}.status-track{height:6px}}
 @media(max-height:500px){.status-panel{padding:4px 12px}.status-heading{margin-bottom:3px}.status-track{height:5px}}
+
+
+/* Сюжетные иллюстрации: отдельный фон для каждой ключевой сцены */
+.stage.scene-0 .stage-bg{
+  background-image:url("assets/trial_arrival.jpg");
+}
+.stage.scene-3 .stage-bg{
+  background-image:url("assets/trial_coyle_appearance.jpg");
+}
+.stage.scene-6 .stage-bg{
+  background-image:url("assets/trial_coyle_chase.jpg");
+}
+.stage.scene-7 .stage-bg{
+  background-image:url("assets/trial_coyle_room.jpg");
+}
+.stage.scene-12 .stage-bg{
+  background-image:url("assets/trial_evaluation.jpg");
+}
