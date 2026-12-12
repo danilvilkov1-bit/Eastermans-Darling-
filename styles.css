@@ -93,3 +93,27 @@
 
 /* Личная комната Вики после оценки */
 .stage.scene-13 .stage-bg{background-image:url("assets/viktoria_room.png");background-size:cover;background-position:center center;background-repeat:no-repeat}
+
+
+/* New story locations: neutral illustrated-stage placeholders until dedicated artwork is added. */
+.stage.scene-14 .stage-bg,.stage.scene-15 .stage-bg{
+  background-image:linear-gradient(180deg,#37333a 0%,#24242b 42%,#17191f 100%);
+}
+.stage.scene-16 .stage-bg,.stage.scene-17 .stage-bg,.stage.scene-18 .stage-bg,.stage.scene-19 .stage-bg,.stage.scene-20 .stage-bg{
+  background-image:linear-gradient(90deg,#17191e 0%,#45414a 18%,#34313a 72%,#15171c 100%);
+}
+.stage.scene-21 .stage-bg{
+  background-image:linear-gradient(180deg,#414047 0%,#24252c 55%,#11141a 100%);
+}
+.stage.scene-22 .stage-bg,.stage.scene-23 .stage-bg{
+  background-image:linear-gradient(180deg,#202c37 0%,#26323c 48%,#111820 100%);
+}
+.stage.scene-24 .stage-bg,.stage.scene-25 .stage-bg{
+  background-image:linear-gradient(180deg,#55515a 0%,#33343a 46%,#1b1d23 100%);
+}
+.stage.scene-26 .stage-bg,.stage.scene-27 .stage-bg,.stage.scene-28 .stage-bg,.stage.scene-29 .stage-bg{
+  background-image:linear-gradient(90deg,#202329 0%,#56515a 25%,#3b3a40 72%,#171a20 100%);
+}
+.stage.scene-30 .stage-bg,.stage.scene-31 .stage-bg,.stage.scene-32 .stage-bg,.stage.scene-33 .stage-bg,.stage.scene-34 .stage-bg,.stage.scene-35 .stage-bg,.stage.scene-36 .stage-bg,.stage.scene-37 .stage-bg{
+  background-image:linear-gradient(180deg,#393943 0%,#242832 48%,#10141b 100%);
+}
