@@ -64,7 +64,8 @@ function toast(message){
   window.clearTimeout(toast.timer); toast.timer=window.setTimeout(()=>node.classList.remove("show"),1900);
 }
 function saveGame(){
-  const previous=readSave()||{};\n  localStorage.setItem(SAVE_KEY,JSON.stringify({...previous,scene:currentScene,choice:selectedChoice,updated:Date.now()}));
+  const previous=readSave()||{};
+  localStorage.setItem(SAVE_KEY,JSON.stringify({...previous,scene:currentScene,choice:selectedChoice,updated:Date.now()}));
   updateContinue(); toast("Прогресс сохранён");
 }
 function readSave(){
@@ -111,6 +112,7 @@ $("next-button").addEventListener("click",()=>{
   if(selectedChoice){
     const flags=JSON.parse(localStorage.getItem(SAVE_KEY)||"{}");
     flags.flags=[...(flags.flags||[]),selectedChoice.flag];
+    flags.scene=selectedChoice.next; flags.updated=Date.now();
     localStorage.setItem(SAVE_KEY,JSON.stringify(flags));
     renderScene(selectedChoice.next);
   } else renderScene(Math.min(currentScene+1,scenes.length-1));
