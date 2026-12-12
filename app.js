@@ -122,7 +122,7 @@ function roomLoop(time){
   if(dx&&dy){dx*=.707;dy*=.707;}
   const step=roomPlayer.speed*dt/16;
   roomPlayer.x=Math.max(105,Math.min(748,roomPlayer.x+dx*step));
-  roomPlayer.y=Math.max(245,Math.min(440,roomPlayer.y+dy*step));
+  roomPlayer.y=Math.max(68,Math.min(440,roomPlayer.y+dy*step));
   updateRoomInteraction();drawRoom();
   roomFrame=requestAnimationFrame(roomLoop);
 }
@@ -186,7 +186,7 @@ $("next-button").addEventListener("click",()=>{
 $("save-button").addEventListener("click",saveGame);
 $("pause-save-button").addEventListener("click",saveGame);
 $("menu-button").addEventListener("click",()=>showScreen("pause-screen"));
-$("resume-button").addEventListener("click",()=>showScreen("story-screen"));
+$("resume-button").addEventListener("click",()=>{showScreen("story-screen");if(currentScene===0)mountRoom();});
 $("pause-menu-button").addEventListener("click",()=>showScreen("title-screen"));
 $("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);updateContinue();toast("Прогресс сброшен");}});
 $("sound-toggle").addEventListener("click",()=>{soundOn=!soundOn;$("sound-toggle").textContent=soundOn?"♫":"♪";$("sound-toggle").setAttribute("aria-label",soundOn?"Звук включён":"Звук выключен");toast("Звуковое оформление добавим позже");});
