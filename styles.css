@@ -89,3 +89,7 @@
 .stage.scene-11 .stage-bg{background-image:url("assets/trial_background.jpg")}
 .stage.scene-12 .stage-bg{background-image:url("assets/trial_evaluation.jpg")}
 .stage .stage-bg{opacity:1;visibility:visible}
+
+
+/* Личная комната Вики после оценки */
+.stage.scene-13 .stage-bg{background-image:url("assets/viktoria_room.png");background-size:cover;background-position:center center;background-repeat:no-repeat}
