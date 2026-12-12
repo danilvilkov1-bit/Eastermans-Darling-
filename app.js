@@ -64,7 +64,7 @@ function toast(message){
   window.clearTimeout(toast.timer); toast.timer=window.setTimeout(()=>node.classList.remove("show"),1900);
 }
 function saveGame(){
-  localStorage.setItem(SAVE_KEY,JSON.stringify({scene:currentScene,choice:selectedChoice,updated:Date.now()}));
+  const previous=readSave()||{};\n  localStorage.setItem(SAVE_KEY,JSON.stringify({...previous,scene:currentScene,choice:selectedChoice,updated:Date.now()}));
   updateContinue(); toast("Прогресс сохранён");
 }
 function readSave(){
