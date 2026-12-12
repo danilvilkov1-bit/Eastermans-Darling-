@@ -3,12 +3,12 @@ const scenes = [
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · TASK BRIEFING",speaker:"Рассказчик",title:"Задание с ключами",
     text:"Тебя и остальных реагентов загоняют в старое крыло полицейского участка. В нескольких помещениях лежат тела — часть реквизита испытания, часть выглядит пугающе убедительно.\n\nЗадание простое только на бумаге: найти ключи, спрятанные внутри тел, собрать их и открыть запертую дверь в конце коридора. На выполнение отведено ограниченное время.\n\nТы замечаешь, что остальные реагенты уже нервно переглядываются. Все знают: если сегодня Койл решил лично участвовать в испытании, лёгкой прогулки не будет.",
-    choices:[{label:"Сразу приступить к поиску ключей.",next:1,flag:"focused"},{label:"Сначала проверить, где находятся остальные реагенты.",next:1,flag:"team"}]
+    choices:[{label:"Сразу приступить к поиску ключей.",next:1,flag:"focused",stress:3},{label:"Сначала проверить, где находятся остальные реагенты.",next:1,flag:"team",stress:1}]
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · SEARCH ROOM",speaker:"Рассказчик",title:"Обыск",
     text:"Ты подходишь к первому столу. Приходится проверять тела одно за другим: нужный ключ спрятан не снаружи, а внутри. Испытание намеренно сделано неприятным и унизительным.\n\nЗа спиной слышатся тяжёлые шаги. Один из реагентов шепчет, что Койл уже в здании. Другой торопливо продолжает поиски — времени почти нет.",
-    choices:[{label:"Продолжить обыск, пока Койл далеко.",next:2,flag:"searched"},{label:"Позвать остальных и проверить соседнюю комнату вместе.",next:2,flag:"teamwork"}]
+    choices:[{label:"Продолжить обыск, пока Койл далеко.",next:2,flag:"searched",stress:9},{label:"Позвать остальных и проверить соседнюю комнату вместе.",next:2,flag:"teamwork",stress:5}]
   },
   {
     chapter:"ИСПЫТАНИЕ КОЙЛА",label:"POLICE STATION · COYLE APPROACHING",speaker:"Реагент",title:"Он здесь",
@@ -89,6 +89,10 @@ function applyChoice(choice){
   if(health<=0){renderScene(8);return;}
   if(sanity<=0){renderScene(9);return;}
   renderScene(choice.next);
+  const changes=[];
+  if(choice.damage)changes.push("здоровье −"+choice.damage);
+  if(choice.stress)changes.push("рассудок −"+choice.stress);
+  if(changes.length)toast(changes.join(" · "));
 }
 $("start-button").addEventListener("click",startGame);
 $("continue-button").addEventListener("click",continueGame);
