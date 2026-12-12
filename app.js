@@ -413,6 +413,36 @@ function renderScene(index){
   if(currentScene===12){storyState.flags.trialGrade=getGrade();setStoryFlag("trialCompleted");}
   const baseScene=scenes[currentScene];selectedChoice=null;
   let s=baseScene;
+  const storyFlags=storyState.flags;
+  // Earlier decisions leave visible traces in later scenes instead of disappearing into hidden counters.
+  if(currentScene===18&&storyFlags.askedAboutShuttle)
+    s={...s,text:s.text+"\n\nТы вспоминаешь разговор с дежурным: он не назвал маршрут прямо, но подтвердил, что шаттл до Mount Massive ходит по отдельному расписанию. Теперь код из терминала складывается в понятную схему."};
+  if(currentScene===19&&storyFlags.hasTransferCopy)
+    s={...s,text:s.text+"\n\nСохранённая копия позволяет сверить время отправления с записью о переводе Истермана. Совпадение точное — это не случайный рейс."};
+  if(currentScene===20&&storyFlags.hasPersonnelMemo)
+    s={...s,text:s.text+"\n\nВ служебной заметке отдельно указано, что список пассажиров сверяют уже после отправления. У тебя будет короткое окно, чтобы пройти контроль, не привлекая лишнего внимания."};
+  if(currentScene===23&&storyFlags.shuttleBoardedAlone)
+    s={...s,text:s.text+"\n\nТы заняла место отдельно от остальных и теперь можешь спокойно наблюдать за сотрудниками. Никто не пытается завести с тобой разговор, но ты замечаешь, кто проверяет документы и кто отвечает за связь."};
+  if(currentScene===25&&storyFlags.arrivalLogged)
+    s={...s,text:s.text+"\n\nТвоё прибытие уже отмечено в журнале. Если администрация проверит список, она увидит, что реагентка оказалась здесь без обычного назначения."};
+  if(currentScene===25&&storyFlags.arrivalUnnoticed)
+    s={...s,text:s.text+"\n\nПока никто не обратил внимания на твоё появление. Это не делает пребывание безопасным, но оставляет немного времени, прежде чем кто-нибудь начнёт сверять списки."};
+  if(currentScene===30&&storyFlags.knowsResearchWing)
+    s={...s,text:s.text+"\n\nТы сверяешь таблички с маршрутом, который уже восстановила по расписанию. Исследовательское крыло находится дальше по коридору — теперь не приходится спрашивать дорогу у каждого встречного."};
+  if(currentScene===34&&storyFlags.eastmanMeetingApproach)
+    s={...s,text:s.text+"\n\nТы не врываешься в кабинет с порога: заранее выбрала момент, когда разговор сотрудников закончился и у двери стало свободнее."};
+  if(currentScene===43&&storyFlags.aliceContact)
+    s={...s,text:s.text+"\n\nТы возвращаешься к словам Алисы и проверяешь каждую запись отдельно. Её подсказка помогла найти нужную папку, но доверять её выводам без проверки ты не собираешься."};
+  if(currentScene===44&&storyFlags.copiedRecords)
+    s={...s,text:s.text+"\n\nКопии уже сохранены отдельно. Даже если терминал отключат или архив опечатают, у тебя останется собственный экземпляр журналов."};
+  if(currentScene===44&&storyFlags.personalFileFound)
+    s={...s,text:s.text+"\n\nВ личном деле есть отметки не только о перемещениях, но и о реакции на отдельные решения. Кто-то сравнивал твои поступки с заранее подготовленными сценариями."};
+  if(currentScene===45&&storyFlags.experimentExposed)
+    s={...s,text:s.text+"\n\nТеперь у тебя есть не просто подозрение, а документальная цепочка: наблюдение началось до твоего прибытия, а ключевые этапы маршрута были отмечены заранее."};
+  if(currentScene===46&&storyFlags.keptEvidence)
+    s={...s,text:s.text+"\n\nТы не отдаёшь ему оригиналы и держишь копию при себе. Истерман замечает это, но не требует передать документы."};
+  if(currentScene===47&&storyFlags.questionedAlice)
+    s={...s,text:s.text+"\n\nТы уже задала Алисе прямой вопрос о скрытых документах. Её ответ не снял подозрений, поэтому теперь ни один из предложенных маршрутов не выглядит безусловно надёжным."};
   if(currentScene===52){
     const f=storyState.flags;
     const options=[
