@@ -83,8 +83,12 @@ function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify
 function getGrade(){return gradeScore>=13?"A+":gradeScore>=11?"A":gradeScore>=9?"A-":gradeScore>=7?"B+":gradeScore>=5?"B":"B-";}
 function renderScene(index){
   currentScene=Math.max(0,Math.min(index,scenes.length-1));
-  const s=scenes[currentScene];selectedChoice=null;
-  if(currentScene===11){const grade=getGrade();s.speaker="Голос за стеклом";s.title="Оценка: "+grade;s.text="Капсула мягко останавливается. Дверь открывается в небольшую комнату оценки. Перед тобой — толстое затемнённое стекло во всю стену. За ним находится сотрудник, который озвучивает результаты. Как и всегда, его не видно: ни лица, ни силуэта, только голос из динамика.\n\n— Виктория. Испытание завершено. Твоя оценка: "+grade+".\n\n"+(grade==="A+"?"— Выдающееся выполнение. Быстро, собранно и с хорошим пониманием приоритетов. Доктор Истерман обычно отмечает такие результаты.":grade==="A"?"— Очень хороший результат. Ты справилась почти безупречно.":grade==="A-"?"— Выше среднего. Несколько решений можно было принять лучше, но задание выполнено уверенно.":grade==="B+"?"— Неплохо. Ты справилась, хотя несколько раз потеряла темп.":grade==="B"?"— Удовлетворительно. Задание выполнено, но ошибок было достаточно.":"— Нижняя проходная оценка. Ты закончила испытание, но твои решения оставили желать лучшего.")+"\n\nТы ждала, что папочка либо похвалит тебя, либо отчитаeт. Ты была готова к любому его тону — но никак не к тому, что его здесь не окажется. За стеклом по-прежнему ничего не разглядеть.\n\nВика хмурится: — А папа где? Куда вы дели папу?\n\nЗа стеклом наступает короткая пауза.\n— Доктор Истерман сегодня не проводит оценку, — отвечает тот же ровный голос. — Результат уже внесён в систему.";s.ending=true;s.choices=[];}
+  const baseScene=scenes[currentScene];selectedChoice=null;
+  let s=baseScene;
+  if(currentScene===12){
+    const grade=getGrade();
+    s={...baseScene,speaker:"Голос за стеклом",title:"Оценка: "+grade,text:"Капсула мягко останавливается. Дверь открывается в небольшую комнату оценки. Перед тобой — толстое затемнённое стекло во всю стену. За ним находится сотрудник, который озвучивает результаты. Как и всегда, его не видно: ни лица, ни силуэта, только голос из динамика.\n\n— Виктория. Испытание завершено. Твоя оценка: "+grade+".\n\n"+(grade==="A+"?"— Выдающееся выполнение. Быстро, собранно и с хорошим пониманием приоритетов. Доктор Истерман обычно отмечает такие результаты.":grade==="A"?"— Очень хороший результат. Ты справилась почти безупречно.":grade==="A-"?"— Выше среднего. Несколько решений можно было принять лучше, но задание выполнено уверенно.":grade==="B+"?"— Неплохо. Ты справилась, хотя несколько раз потеряла темп.":grade==="B"?"— Удовлетворительно. Задание выполнено, но ошибок было достаточно.":"— Нижняя проходная оценка. Ты закончила испытание, но твои решения оставили желать лучшего.")+"\n\nТы ждала, что папочка либо похвалит тебя, либо отчитаeт. Ты была готова к любому его тону — но никак не к тому, что его здесь не окажется. За стеклом по-прежнему ничего не разглядеть.\n\nВика хмурится: — А папа где? Куда вы дели папу?\n\nЗа стеклом наступает короткая пауза.\n— Доктор Истерман сегодня не проводит оценку, — отвечает тот же ровный голос. — Результат уже внесён в систему.",ending:true,choices:[]};
+  }
   $("chapter-label").textContent=s.chapter;$("stage-label").textContent=s.label;
   $("speaker").textContent=s.speaker.toUpperCase();$("scene-counter").textContent=String(currentScene+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");
   $("dialogue-title").textContent=s.title;$("dialogue-text").textContent=s.text;
@@ -93,7 +97,7 @@ function renderScene(index){
   $("next-button").hidden=s.ending;
   if(s.ending){const b=document.createElement("button");b.className="choice";b.textContent="Вернуться в главное меню";b.addEventListener("click",()=>showScreen("title-screen"));$("choices").appendChild(b);}
   $("next-button").innerHTML="Продолжить <span>→</span>";
-  $("stage").className="stage "+(s.coyle?"stage-coyle stage-alert":"");
+  $("stage").className="stage scene-"+currentScene+(s.coyle?" stage-alert":"");
   $("other-character").classList.toggle("hidden",!s.coyle);
   updateStatus();showScreen("story-screen");saveGame(false);
 }
