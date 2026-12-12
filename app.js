@@ -296,5 +296,5 @@ $("save-button").addEventListener("click",()=>saveGame(true));
 $("menu-button").addEventListener("click",()=>showScreen("pause-screen"));
 $("resume-button").addEventListener("click",()=>showScreen("story-screen"));
 $("pause-menu-button").addEventListener("click",()=>showScreen("title-screen"));
-$("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;gradeScore=0;normalizeStoryState({trust:0,attachment:0,independence:0,murkoffLoyalty:0,evidence:0,composure:100,flags:{}});updateContinue();renderScene(0);}});
+$("reset-button").addEventListener("click",()=>{if(confirm("Удалить сохранённый прогресс?")){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;gradeScore=0;normalizeStoryState({...storyDefaults,flags:{}});updateContinue();renderScene(0);}});
 updateContinue();
