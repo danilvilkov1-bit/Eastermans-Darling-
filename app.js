@@ -1,4 +1,4 @@
-const SAVE_KEY = "eastermans-darling-alpha6";
+const SAVE_KEY = "eastermans-darling-alpha7";
 const scenes = [
   {chapter:"ПРОЛОГ · ЛИЧНАЯ ЯЧЕЙКА",counter:"01 / 16",visual:"SLEEP ROOM · ЛИЧНАЯ КОМНАТА РЕАГЕНТКИ",type:"cell",speaker:"Рассказчик",title:"Твоя комната",text:"Ты просыпаешься в своей личной ячейке Sleep Room — маленькой комнате, которую Murkoff выделила тебе между испытаниями. Осмотрись: можно проверить портрет, кровать, радио и зеркало. Когда будешь готова, нажми на дверь, чтобы выйти в общую Sleep Room. За ней слышна обычная жизнь объекта: шаги реагентов, голоса персонала и далёкий гул вентиляции.\n\nНо взгляд сразу цепляется за стену напротив кровати. Там висит портрет доктора Истермана. Над рамкой аккуратно, почти торжественно, выведено одно слово: DADDY. Это место ты отвела ему сама. Здесь, среди одинаковых ячеек Murkoff, у тебя есть хотя бы один уголок, который рассказывает о тебе больше, чем хотелось бы показывать окружающим.",choices:[{label:"Подольше задержать взгляд на портрете.",next:1,flag:"portrait_first"},{label:"Отвести глаза, привести себя в порядок и выйти.",next:1,flag:"room_first"}]},
   {chapter:"ПРОЛОГ · СЛУХ",counter:"02 / 16",visual:"КОМНАТА ОТДЫХА · БАЗА РЕАГЕНТОВ",type:"base",speaker:"Рассказчик",title:"Имя, которое не должно было прозвучать",text:"На базе реагентов редко говорят о сотрудниках Murkoff вслух. Но сегодня в комнате отдыха кто-то произносит знакомую фамилию: Истерман.\n\nПо обрывкам разговора ты узнаёшь, что его перевели в Mount Massive Asylum — психиатрическую лечебницу, которая принадлежит Murkoff. Она всё ещё работает. Там есть персонал, охрана и пациенты. И, судя по слухам, попасть туда почти невозможно.",choices:[{label:"Выяснить, как добраться до Маунт-Мэссив.",next:2,flag:"curious"},{label:"Сначала узнать, зачем его туда перевели.",next:3,flag:"cautious"}]},
@@ -39,14 +39,14 @@ let roomTouch = {x:0,y:0,active:false};
 let roomNear = null;
 let roomLastTime = 0;
 const roomObjects = [
-  {id:"portrait",x:400,y:112,w:104,h:104,label:"Портрет · DADDY",detail:"Портрет доктора Истермана висит напротив кровати. Над рамкой аккуратно выведено DADDY. Ты поправляешь рамку, чтобы она висела ровно."},
-  {id:"bed",x:225,y:305,w:210,h:115,label:"Кровать",detail:"Узкая кровать застелена казённым покрывалом. На подушке осталась складка после сна."},
-  {id:"radio",x:615,y:290,w:82,h:60,label:"Радио",detail:"Старое радио тихо шипит. Между помехами слышны обрывки объявления о распорядке дня."},
-  {id:"mirror",x:690,y:130,w:55,h:112,label:"Зеркало",detail:"В зеркале отражается небольшая комната и ты сама. Утро на объекте Murkoff кажется почти обычным."},
-  {id:"door",x:55,y:250,w:65,h:155,label:"Дверь",detail:"Ты открываешь дверь своей ячейки и выходишь в общую Sleep Room."}
+  {id:"portrait",x:400,y:145,w:130,h:170,label:"Портрет · DADDY",detail:"Портрет доктора Истермана висит напротив кровати. Над рамкой — DADDY. Ты поправляешь рамку, чтобы она висела ровно."},
+  {id:"bed",x:235,y:340,w:230,h:170,label:"Кровать",detail:"Узкая металлическая кровать застелена тёмным покрывалом. На подушке сидит плюшевый медвежонок."},
+  {id:"radio",x:380,y:275,w:95,h:75,label:"Радио",detail:"Старое радио тихо шипит. Между помехами слышны обрывки объявления о распорядке дня."},
+  {id:"mirror",x:525,y:260,w:80,h:170,label:"Зеркало",detail:"В треснувшем зеркале отражается небольшая комната и ты сама. Утро на объекте Murkoff кажется почти обычным."},
+  {id:"door",x:725,y:260,w:110,h:220,label:"Дверь",detail:"Ты открываешь тяжёлую дверь своей ячейки и выходишь в общую Sleep Room."}
 ];
 function visualMarkup(type){
-  if(type==="cell") return '<div class="walk-room"><canvas id="room-canvas" aria-label="Комната героини, вид сверху"></canvas><div class="room-top-hud"><span>ЛИЧНАЯ ЯЧЕЙКА · SLEEP ROOM</span><button id="room-pause" type="button">Ⅱ</button></div><div class="room-interaction" id="room-interaction" hidden><span id="room-interaction-label"></span><button id="room-interact" type="button">Осмотреть</button></div><div class="touch-controls" id="touch-controls"><div class="touch-pad"><button data-dir="up" aria-label="Вверх">▲</button><div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div></div><span>ДВИЖЕНИЕ</span></div><div class="room-hint">WASD / стрелки · Подойди к предмету и нажми «Осмотреть»</div></div>';
+  if(type==="cell") return '<div class="walk-room"><img class="room-background" src="assets/sleep-room-bg.jpg" alt="" draggable="false"><canvas id="room-canvas" aria-label="Комната героини, вид сверху"></canvas><div class="room-top-hud"><span>ЛИЧНАЯ ЯЧЕЙКА · SLEEP ROOM</span><button id="room-pause" type="button">Ⅱ</button></div><div class="room-interaction" id="room-interaction" hidden><span id="room-interaction-label"></span><button id="room-interact" type="button">Осмотреть</button></div><div class="touch-controls" id="touch-controls"><div class="touch-pad"><button data-dir="up" aria-label="Вверх">▲</button><div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div></div><span>ДВИЖЕНИЕ</span></div><div class="room-hint">WASD / стрелки · Подойди к предмету и нажми «Осмотреть»</div></div>';
   const common='<span class="visual-note" id="visual-note"></span>';
   if(type==="shuttle")return '<div class="shuttle-shell"><div class="shuttle-window"></div><div class="shuttle-seat one"></div><div class="shuttle-seat two"></div><div class="shuttle-light"></div></div>'+common;
   if(type==="base")return '<div class="base-room"><div class="base-screen"></div><div class="base-bench"></div><div class="base-light"></div></div>'+common;
@@ -56,51 +56,30 @@ function visualMarkup(type){
 }
 function drawRoom(){
   if(!roomContext||!roomCanvas)return;
-  const c=roomContext, w=800,h=500;
-  c.clearRect(0,0,w,h);
-  c.fillStyle="#211d25";c.fillRect(0,0,w,h);
-  c.fillStyle="#38313a";c.fillRect(18,18,764,464);
-  c.fillStyle="#29232d";c.fillRect(32,32,736,436);
-  c.strokeStyle="#665762";c.lineWidth=8;c.strokeRect(18,18,764,464);
-  c.strokeStyle="#4a404a";c.lineWidth=2;
-  for(let x=45;x<760;x+=42){c.beginPath();c.moveTo(x,345);c.lineTo(x,465);c.stroke();}
-  c.fillStyle="#d2c2b0";c.fillRect(345,35,110,8);c.fillStyle="#e6d2b8";c.fillRect(370,35,60,5);
-  // DADDY и портрет
-  c.fillStyle="#d5bfae";c.font="bold 24px Georgia";c.textAlign="center";c.fillText("D A D D Y",400,82);
-  c.fillStyle="#9a8065";c.fillRect(347,92,106,112);c.fillStyle="#2b252a";c.fillRect(355,100,90,96);
-  c.fillStyle="#b6a18e";c.beginPath();c.ellipse(400,137,22,29,0,0,Math.PI*2);c.fill();
-  c.fillStyle="#343039";c.beginPath();c.moveTo(365,195);c.lineTo(375,166);c.lineTo(425,166);c.lineTo(435,195);c.closePath();c.fill();
-  c.fillStyle="#d8c9b6";c.font="10px Georgia";c.fillText("DR. EASTERMAN",400,190);
-  // кровать
-  c.fillStyle="#17141a";c.fillRect(125,285,220,125);c.fillStyle="#77717a";c.fillRect(132,278,210,116);
-  c.fillStyle="#c5b9b1";c.fillRect(145,289,66,35);c.fillStyle="#51434e";c.fillRect(132,328,210,62);
-  c.strokeStyle="#9a8790";c.strokeRect(132,278,210,116);
-  // тумбочка и радио
-  c.fillStyle="#66514c";c.fillRect(570,270,105,105);c.fillStyle="#24242a";c.fillRect(583,282,78,40);
-  c.fillStyle="#9d8b79";c.fillRect(591,296,62,3);c.fillStyle="#b7a58f";c.beginPath();c.arc(649,313,4,0,Math.PI*2);c.fill();
-  c.strokeStyle="#8b7067";c.strokeRect(570,270,105,105);
-  // зеркало
-  c.fillStyle="#64545a";c.fillRect(692,92,48,130);c.fillStyle="#879092";c.fillRect(698,98,36,118);c.fillStyle="#a2a19a";c.fillRect(704,103,7,106);
-  // дверь
-  c.fillStyle="#17131b";c.fillRect(32,195,48,170);c.fillStyle="#55434a";c.fillRect(38,201,36,158);c.fillStyle="#b59a75";c.beginPath();c.arc(66,280,4,0,Math.PI*2);c.fill();
-  // личные вещи
-  c.fillStyle="#9c8b7e";c.fillRect(490,390,42,28);c.fillStyle="#c1b2a2";c.fillRect(496,382,30,10);
-  // персонаж
-  c.save();c.translate(roomPlayer.x,roomPlayer.y);
-  c.fillStyle="#0b0a0e";c.beginPath();c.ellipse(0,13,15,8,0,0,Math.PI*2);c.fill();
-  c.fillStyle="#b9a18f";c.beginPath();c.arc(0,-14,10,0,Math.PI*2);c.fill();
-  c.fillStyle="#5a4549";c.fillRect(-11,-4,22,28);
-  c.fillStyle="#d4c0ac";c.fillRect(-13,0,5,19);c.fillRect(8,0,5,19);
-  c.fillStyle="#24202a";c.fillRect(-9,22,7,10);c.fillRect(3,22,7,10);
-  c.fillStyle="#29232b";c.fillRect(-9,-20,18,7);
+  const c=roomContext;
+  c.clearRect(0,0,800,500);
+  // Персонаж рисуется отдельным слоем поверх иллюстрированного фона.
+  c.save();
+  c.translate(roomPlayer.x,roomPlayer.y);
+  c.fillStyle="#08080a99";c.beginPath();c.ellipse(0,19,18,8,0,0,Math.PI*2);c.fill();
+  // ноги
+  c.fillStyle="#17151a";c.fillRect(-9,10,7,19);c.fillRect(3,10,7,19);
+  // корпус и одежда
+  c.fillStyle="#29242a";c.beginPath();c.roundRect(-13,-14,26,31,6);c.fill();
+  c.fillStyle="#625052";c.beginPath();c.moveTo(-10,-12);c.lineTo(0,-6);c.lineTo(10,-12);c.lineTo(8,12);c.lineTo(-8,12);c.closePath();c.fill();
+  // руки
+  c.strokeStyle="#b99d8d";c.lineWidth=5;c.lineCap="round";
+  c.beginPath();c.moveTo(-11,-7);c.lineTo(-16,8);c.moveTo(11,-7);c.lineTo(16,8);c.stroke();
+  // голова и волосы
+  c.fillStyle="#c5a995";c.beginPath();c.ellipse(0,-23,9,11,0,0,Math.PI*2);c.fill();
+  c.fillStyle="#392e30";c.beginPath();c.arc(0,-27,10,Math.PI,Math.PI*2);c.lineTo(9,-21);c.quadraticCurveTo(0,-25,-9,-20);c.closePath();c.fill();
   c.restore();
-  // тонкая подсветка интерактивных предметов рядом
-  if(roomNear){const o=roomObjects.find(x=>x.id===roomNear);if(o){c.strokeStyle="#d9b994";c.lineWidth=2;c.strokeRect(o.x-o.w/2-5,o.y-o.h/2-5,o.w+10,o.h+10);}}
+  if(roomNear){const o=roomObjects.find(x=>x.id===roomNear);if(o){c.strokeStyle="#e4c6a0";c.lineWidth=2;c.setLineDash([7,5]);c.strokeRect(o.x-o.w/2-5,o.y-o.h/2-5,o.w+10,o.h+10);c.setLineDash([]);}}
 }
 function roomDistance(o){return Math.hypot(roomPlayer.x-o.x,roomPlayer.y-o.y);}
 function updateRoomInteraction(){
   roomNear=null;
-  for(const o of roomObjects){if(roomDistance(o)<Math.max(o.w,o.h)*.62+28){roomNear=o.id;break;}}
+  for(const o of roomObjects){if(roomDistance(o)<Math.max(o.w,o.h)*.78+68){roomNear=o.id;break;}}
   const panel=$("room-interaction");
   if(panel){panel.hidden=!roomNear;if(roomNear){$("room-interaction-label").textContent=roomObjects.find(o=>o.id===roomNear).label;}}
 }
@@ -121,14 +100,14 @@ function roomLoop(time){
   if(roomKeys.ArrowRight||roomKeys.d||roomKeys.D||roomTouch.right)dx++;
   if(dx&&dy){dx*=.707;dy*=.707;}
   const step=roomPlayer.speed*dt/16;
-  roomPlayer.x=Math.max(105,Math.min(748,roomPlayer.x+dx*step));
-  roomPlayer.y=Math.max(68,Math.min(440,roomPlayer.y+dy*step));
+  roomPlayer.x=Math.max(38,Math.min(762,roomPlayer.x+dx*step));
+  roomPlayer.y=Math.max(270,Math.min(470,roomPlayer.y+dy*step));
   updateRoomInteraction();drawRoom();
   roomFrame=requestAnimationFrame(roomLoop);
 }
 function mountRoom(){
   cancelAnimationFrame(roomFrame);
-  roomPlayer={x:400,y:365,speed:2.35,dir:0};roomKeys={};roomTouch={};
+  roomPlayer={x:400,y:430,speed:2.35,dir:0};roomKeys={};roomTouch={};
   roomCanvas=$("room-canvas");roomContext=roomCanvas.getContext("2d");
   const resize=()=>{const rect=roomCanvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);roomCanvas.width=Math.round(rect.width*dpr);roomCanvas.height=Math.round(rect.height*dpr);roomContext.setTransform(roomCanvas.width/800,0,0,roomCanvas.height/500,0,0);};
   resize();window.addEventListener("resize",resize,{passive:true});
