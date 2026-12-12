@@ -147,6 +147,6 @@ h1 em{font-weight:400;color:#c5a0a5}
 
 /* Alpha 7 — иллюстрированный фон личной ячейки */
 .walk-room{background:#171719}
-.room-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;pointer-events:none;user-select:none}
+.room-background{display:block!important;position:absolute;inset:0;width:100%;height:100%;max-width:none!important;max-height:none!important;object-fit:fill;z-index:1;pointer-events:none;user-select:none}
 #room-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;image-rendering:auto}
 .room-top-hud,.room-interaction,.touch-controls,.room-hint{z-index:4}
