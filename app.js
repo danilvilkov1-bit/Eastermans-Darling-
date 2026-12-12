@@ -233,78 +233,6 @@ const scenes = [
     choices:[],ending:true
   }
 
-];
-let currentScene=0, selectedChoice=null, health=100, sanity=100, gradeScore=0;
-const storyDefaults={trust:35,attachment:75,independence:45,murkoffLoyalty:50,evidence:0,composure:80};
-const storyState={...storyDefaults,flags:{}};
-const stateKeys=Object.keys(storyDefaults);
-function normalizeStoryState(data={}){for(const key of stateKeys){const n=Number(data[key]??storyDefaults[key]);storyState[key]=Math.max(0,Math.min(100,Number.isFinite(n)?n:storyDefaults[key]));}storyState.flags={...(data.flags||{})};}
-function setStoryFlag(flag,value=true){if(flag)storyState.flags[flag]=value;}
-function applyStoryEffects(effects={}){for(const [key,delta] of Object.entries(effects)){if(stateKeys.includes(key))storyState[key]=Math.max(0,Math.min(100,storyState[key]+delta));}}
-const $=id=>document.getElementById(id);
-const screens=["title-screen","story-screen","pause-screen"];
-function showScreen(id){screens.forEach(x=>$(x).classList.toggle("active",x===id));}
-function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch{return null}}
-function updateContinue(){$("continue-button").hidden=!readSave();}
-function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1800);}
-function updateStatus(){
-  health=Math.max(0,Math.min(100,health));sanity=Math.max(0,Math.min(100,sanity));
-  $("health-value").textContent=health;$("sanity-value").textContent=sanity;
-  $("health-fill").style.width=health+"%";$("sanity-fill").style.width=sanity+"%";
-  $("health-fill").classList.toggle("critical",health<=30);$("sanity-fill").classList.toggle("critical",sanity<=30);
-}
-function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify({scene:currentScene,health,sanity,gradeScore,storyState:{...storyState,flags:{...storyState.flags}},updated:Date.now()}));updateContinue();$("save-status").textContent="СОХРАНЕНО";if(showMessage)toast("Прогресс сохранён");}
-function getGrade(){return gradeScore>=13?"A+":gradeScore>=11?"A":gradeScore>=9?"A-":gradeScore>=7?"B+":gradeScore>=5?"B":"B-";}
-function renderScene(index){
-  currentScene=Math.max(0,Math.min(index,scenes.length-1));
-  if(currentScene===13)setStoryFlag("roomPortraitVisited");
-  if(currentScene===12){storyState.flags.trialGrade=getGrade();setStoryFlag("trialCompleted");}
-  const baseScene=scenes[currentScene];selectedChoice=null;
-  let s=baseScene;
-  if(currentScene===52){
-    const f=storyState.flags;
-    const options=[
-      {label:"Остаться в прежней системе рядом с Истерманом.",next:53,requires:{attachment:70,murkoffLoyalty:45,notFlag:"escapedMurkoff"}},
-      {label:"Уйти из Murkoff с доказательствами.",next:54,requires:{independence:60,evidence:12,flag:"escapedMurkoff"}},
-      {label:"Занять собственное место внутри системы.",next:55,requires:{independence:65,evidence:15,murkoffLoyalty:40,flag:"negotiatedPower"}},
-      {label:"Принять исход, в котором Murkoff сохранила контроль.",next:56},
-      {label:"Остаться рядом с Истерманом уже не как подопечная.",next:57,requires:{trust:40,independence:65,attachment:45,evidence:10,flag:"powerRelationEnded"}}
-    ];
-    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v))};
-    if(!s.choices.length)s.choices=[options[3]];
-  }
-  if(currentScene===12){
-    const grade=getGrade();
-    s={...baseScene,speaker:"Голос за стеклом",title:"Оценка: "+grade,text:"Капсула мягко останавливается. Дверь открывается в небольшую комнату оценки. Перед тобой — толстое затемнённое стекло во всю стену. За ним находится сотрудник, который озвучивает результаты. Как и всегда, его не видно: ни лица, ни силуэта, только голос из динамика.\n\n— Виктория. Испытание завершено. Твоя оценка: "+grade+".\n\n"+(grade==="A+"?"— Выдающееся выполнение. Быстро, собранно и с хорошим пониманием приоритетов. Доктор Истерман обычно отмечает такие результаты.":grade==="A"?"— Очень хороший результат. Ты справилась почти безупречно.":grade==="A-"?"— Выше среднего. Несколько решений можно было принять лучше, но задание выполнено уверенно.":grade==="B+"?"— Неплохо. Ты справилась, хотя несколько раз потеряла темп.":grade==="B"?"— Удовлетворительно. Задание выполнено, но ошибок было достаточно.":"— Нижняя проходная оценка. Ты закончила испытание, но твои решения оставили желать лучшего.")+"\n\nТы ждала, что папочка либо похвалит тебя, либо отчитает. Ты даже приготовилась к его обычному разбору — к знакомому голосу, к его реакции на результат. Но за стеклом чужой человек. И от этого в комнате вдруг становится невыносимо пусто.\\n\\nВика резко подаётся к стеклу.\\n— Подождите. А папа где? Где Истерман? Позовите его.\\n\\n— Доктор Истерман сегодня не проводит оценку.\\n\\n— Нет, я спрашиваю, ГДЕ ПАПА?! — голос Вики срывается. — Почему я тут одна? Почему меня привезли сюда без него? Он должен был быть здесь!\\n\\n— Оценка проводится по стандартной процедуре. Ваш результат уже внесён в систему.\\n\\n— Мне плевать на вашу процедуру! — Вика ударяет ладонью по стеклу. — Я не для того прошла это испытание, чтобы вы посадили меня перед каким-то динамиком! Я хочу видеть папу. Позовите его сейчас же!\\n\\nОтвета нет. Только тихий фоновый шум динамика. Вика ещё несколько секунд смотрит на тёмное стекло, будто ждёт, что за ним наконец появится знакомая фигура. Но ничего не происходит.\\n\\n— Почему я тут без папы?.. — теперь она говорит тише. Голос дрожит, слова путаются. — Я же хорошо прошла. Я старалась. Он должен был узнать, как я справилась...\\n\\nВика отворачивается, пытается вытереть слёзы, но быстро сдаётся. Плечи вздрагивают, дыхание сбивается. Она уже не спорит с голосом за стеклом — только сквозь слёзы повторяет: — Позовите папу. Пожалуйста. Я хочу к папе.\\n\\n— Оценка завершена, Виктория. Ожидайте дальнейших распоряжений.\\n\\nЩёлкает динамик. Сотрудник отключается, оставляя Вику одну перед непрозрачным стеклом.",ending:false,choices:[{label:"Вернуться в свою комнату.",next:13,gradePoints:0}]};
-  }
-  $("chapter-label").textContent=s.chapter;$("stage-label").textContent=s.label;
-  $("speaker").textContent=s.speaker.toUpperCase();$("scene-counter").textContent=String(currentScene+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");
-  $("dialogue-title").textContent=s.title;$("dialogue-text").textContent=s.text;
-  $("choices").innerHTML="";
-  const availableChoices=s.choices.filter(choice=>{if(!choice.requires)return true;for(const [key,min] of Object.entries(choice.requires)){if(key==="flag"&& !storyState.flags[min])return false;if(key==="notFlag"&&storyState.flags[min])return false;if(stateKeys.includes(key)&&storyState[key]<min)return false;}return true;});
-  availableChoices.forEach(choice=>{const b=document.createElement("button");b.className="choice";b.textContent=choice.label;b.addEventListener("click",()=>{selectedChoice=choice;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next-button").innerHTML="Выбрать <span>→</span>";});$("choices").appendChild(b);});
-  $("next-button").hidden=s.ending;
-  if(s.ending){const b=document.createElement("button");b.className="choice";b.textContent="Вернуться в главное меню";b.addEventListener("click",()=>showScreen("title-screen"));$("choices").appendChild(b);}
-  $("next-button").innerHTML="Продолжить <span>→</span>";
-  $("stage").className="stage scene-"+currentScene+(s.coyle?" stage-alert":"");
-  $("other-character").classList.toggle("hidden",!s.coyle);
-  updateStatus();showScreen("story-screen");saveGame(false);
-}
-function startGame(){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;gradeScore=0;normalizeStoryState({...storyDefaults,flags:{}});renderScene(0);}
-function continueGame(){const data=readSave()||{};health=data.health??100;sanity=data.sanity??100;gradeScore=data.gradeScore??0;normalizeStoryState(data.storyState||{});renderScene(data.scene??0);}
-function applyChoice(choice){
-  health-=choice.damage||0;sanity-=choice.stress||0;gradeScore+=choice.gradePoints||0;applyStoryEffects(choice.effects);setStoryFlag(choice.flag);if(Array.isArray(choice.flags))choice.flags.forEach(flag=>setStoryFlag(flag));if(choice.flag==="helped")setStoryFlag("helpedReagent");updateStatus();
-  if(health<=0){renderScene(9);return;}
-  if(sanity<=0){renderScene(10);return;}
-  renderScene(choice.next);
-  const changes=[];
-  if(choice.damage)changes.push("Койл задел тебя: здоровье −"+choice.damage);
-  if(choice.stress)changes.push("рассудок −"+choice.stress);
-  if(changes.length)toast(changes.join(" · "));
-}
-$("start-button").addEventListener("click",startGame);
-$("continue-button").addEventListener("click",continueGame);
-$("next-button").addEventListener("click",()=>{const s=scenes[currentScene
   ,
   {
     chapter:"ГЛАВА 7 · КРАСНЫЙ РЕЖИМ",label:"MOUNT MASSIVE · SEALED WARD",speaker:"Рассказчик",title:"За закрытой дверью",
@@ -456,8 +384,78 @@ $("next-button").addEventListener("click",()=>{const s=scenes[currentScene
     text:"Проверка завершена. Прежние административные отношения между Викой и Истерманом прекращены документально и фактически. Она больше не числится его подопечной, не зависит от его оценок и может уйти, не спрашивая разрешения.\n\nОни встречаются уже не в кабинете куратора. Истерман не пытается вернуть прежний порядок и не делает вид, что между ними ничего не произошло. Вика говорит, что решила остаться рядом — не потому, что обязана, а потому, что сама этого хочет.\n\nОна ненадолго замолкает, затем спрашивает, можно ли его поцеловать. Истерман смотрит на неё, понимая, что это не просьба подчинённой и не часть программы. Он соглашается.\n\nВпервые их следующий шаг не записан в распоряжении Murkoff. Он выбран ими самими.",
     choices:[],ending:true
   }
-
-];if(s.choices.length&&!selectedChoice){toast("Сначала выбери вариант");return;}if(selectedChoice)applyChoice(selectedChoice);else renderScene(Math.min(currentScene+1,scenes.length-1));});
+];
+let currentScene=0, selectedChoice=null, health=100, sanity=100, gradeScore=0;
+const storyDefaults={trust:35,attachment:75,independence:45,murkoffLoyalty:50,evidence:0,composure:80};
+const storyState={...storyDefaults,flags:{}};
+const stateKeys=Object.keys(storyDefaults);
+function normalizeStoryState(data={}){for(const key of stateKeys){const n=Number(data[key]??storyDefaults[key]);storyState[key]=Math.max(0,Math.min(100,Number.isFinite(n)?n:storyDefaults[key]));}storyState.flags={...(data.flags||{})};}
+function setStoryFlag(flag,value=true){if(flag)storyState.flags[flag]=value;}
+function applyStoryEffects(effects={}){for(const [key,delta] of Object.entries(effects)){if(stateKeys.includes(key))storyState[key]=Math.max(0,Math.min(100,storyState[key]+delta));}}
+const $=id=>document.getElementById(id);
+const screens=["title-screen","story-screen","pause-screen"];
+function showScreen(id){screens.forEach(x=>$(x).classList.toggle("active",x===id));}
+function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch{return null}}
+function updateContinue(){$("continue-button").hidden=!readSave();}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1800);}
+function updateStatus(){
+  health=Math.max(0,Math.min(100,health));sanity=Math.max(0,Math.min(100,sanity));
+  $("health-value").textContent=health;$("sanity-value").textContent=sanity;
+  $("health-fill").style.width=health+"%";$("sanity-fill").style.width=sanity+"%";
+  $("health-fill").classList.toggle("critical",health<=30);$("sanity-fill").classList.toggle("critical",sanity<=30);
+}
+function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify({scene:currentScene,health,sanity,gradeScore,storyState:{...storyState,flags:{...storyState.flags}},updated:Date.now()}));updateContinue();$("save-status").textContent="СОХРАНЕНО";if(showMessage)toast("Прогресс сохранён");}
+function getGrade(){return gradeScore>=13?"A+":gradeScore>=11?"A":gradeScore>=9?"A-":gradeScore>=7?"B+":gradeScore>=5?"B":"B-";}
+function renderScene(index){
+  currentScene=Math.max(0,Math.min(index,scenes.length-1));
+  if(currentScene===13)setStoryFlag("roomPortraitVisited");
+  if(currentScene===12){storyState.flags.trialGrade=getGrade();setStoryFlag("trialCompleted");}
+  const baseScene=scenes[currentScene];selectedChoice=null;
+  let s=baseScene;
+  if(currentScene===52){
+    const f=storyState.flags;
+    const options=[
+      {label:"Остаться в прежней системе рядом с Истерманом.",next:53,requires:{attachment:70,murkoffLoyalty:45,notFlag:"escapedMurkoff"}},
+      {label:"Уйти из Murkoff с доказательствами.",next:54,requires:{independence:60,evidence:12,flag:"escapedMurkoff"}},
+      {label:"Занять собственное место внутри системы.",next:55,requires:{independence:65,evidence:15,murkoffLoyalty:40,flag:"negotiatedPower"}},
+      {label:"Принять исход, в котором Murkoff сохранила контроль.",next:56},
+      {label:"Остаться рядом с Истерманом уже не как подопечная.",next:57,requires:{trust:40,independence:65,attachment:45,evidence:10,flag:"powerRelationEnded"}}
+    ];
+    s={...s,choices:options.filter(c=>Object.entries(c.requires||{}).every(([k,v])=>k==="flag"?!!f[v]:k==="notFlag"?!f[v]:storyState[k]>=v))};
+    if(!s.choices.length)s.choices=[options[3]];
+  }
+  if(currentScene===12){
+    const grade=getGrade();
+    s={...baseScene,speaker:"Голос за стеклом",title:"Оценка: "+grade,text:"Капсула мягко останавливается. Дверь открывается в небольшую комнату оценки. Перед тобой — толстое затемнённое стекло во всю стену. За ним находится сотрудник, который озвучивает результаты. Как и всегда, его не видно: ни лица, ни силуэта, только голос из динамика.\n\n— Виктория. Испытание завершено. Твоя оценка: "+grade+".\n\n"+(grade==="A+"?"— Выдающееся выполнение. Быстро, собранно и с хорошим пониманием приоритетов. Доктор Истерман обычно отмечает такие результаты.":grade==="A"?"— Очень хороший результат. Ты справилась почти безупречно.":grade==="A-"?"— Выше среднего. Несколько решений можно было принять лучше, но задание выполнено уверенно.":grade==="B+"?"— Неплохо. Ты справилась, хотя несколько раз потеряла темп.":grade==="B"?"— Удовлетворительно. Задание выполнено, но ошибок было достаточно.":"— Нижняя проходная оценка. Ты закончила испытание, но твои решения оставили желать лучшего.")+"\n\nТы ждала, что папочка либо похвалит тебя, либо отчитает. Ты даже приготовилась к его обычному разбору — к знакомому голосу, к его реакции на результат. Но за стеклом чужой человек. И от этого в комнате вдруг становится невыносимо пусто.\\n\\nВика резко подаётся к стеклу.\\n— Подождите. А папа где? Где Истерман? Позовите его.\\n\\n— Доктор Истерман сегодня не проводит оценку.\\n\\n— Нет, я спрашиваю, ГДЕ ПАПА?! — голос Вики срывается. — Почему я тут одна? Почему меня привезли сюда без него? Он должен был быть здесь!\\n\\n— Оценка проводится по стандартной процедуре. Ваш результат уже внесён в систему.\\n\\n— Мне плевать на вашу процедуру! — Вика ударяет ладонью по стеклу. — Я не для того прошла это испытание, чтобы вы посадили меня перед каким-то динамиком! Я хочу видеть папу. Позовите его сейчас же!\\n\\nОтвета нет. Только тихий фоновый шум динамика. Вика ещё несколько секунд смотрит на тёмное стекло, будто ждёт, что за ним наконец появится знакомая фигура. Но ничего не происходит.\\n\\n— Почему я тут без папы?.. — теперь она говорит тише. Голос дрожит, слова путаются. — Я же хорошо прошла. Я старалась. Он должен был узнать, как я справилась...\\n\\nВика отворачивается, пытается вытереть слёзы, но быстро сдаётся. Плечи вздрагивают, дыхание сбивается. Она уже не спорит с голосом за стеклом — только сквозь слёзы повторяет: — Позовите папу. Пожалуйста. Я хочу к папе.\\n\\n— Оценка завершена, Виктория. Ожидайте дальнейших распоряжений.\\n\\nЩёлкает динамик. Сотрудник отключается, оставляя Вику одну перед непрозрачным стеклом.",ending:false,choices:[{label:"Вернуться в свою комнату.",next:13,gradePoints:0}]};
+  }
+  $("chapter-label").textContent=s.chapter;$("stage-label").textContent=s.label;
+  $("speaker").textContent=s.speaker.toUpperCase();$("scene-counter").textContent=String(currentScene+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");
+  $("dialogue-title").textContent=s.title;$("dialogue-text").textContent=s.text;
+  $("choices").innerHTML="";
+  const availableChoices=s.choices.filter(choice=>{if(!choice.requires)return true;for(const [key,min] of Object.entries(choice.requires)){if(key==="flag"&& !storyState.flags[min])return false;if(key==="notFlag"&&storyState.flags[min])return false;if(stateKeys.includes(key)&&storyState[key]<min)return false;}return true;});
+  availableChoices.forEach(choice=>{const b=document.createElement("button");b.className="choice";b.textContent=choice.label;b.addEventListener("click",()=>{selectedChoice=choice;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next-button").innerHTML="Выбрать <span>→</span>";});$("choices").appendChild(b);});
+  $("next-button").hidden=s.ending;
+  if(s.ending){const b=document.createElement("button");b.className="choice";b.textContent="Вернуться в главное меню";b.addEventListener("click",()=>showScreen("title-screen"));$("choices").appendChild(b);}
+  $("next-button").innerHTML="Продолжить <span>→</span>";
+  $("stage").className="stage scene-"+currentScene+(s.coyle?" stage-alert":"");
+  $("other-character").classList.toggle("hidden",!s.coyle);
+  updateStatus();showScreen("story-screen");saveGame(false);
+}
+function startGame(){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;gradeScore=0;normalizeStoryState({...storyDefaults,flags:{}});renderScene(0);}
+function continueGame(){const data=readSave()||{};health=data.health??100;sanity=data.sanity??100;gradeScore=data.gradeScore??0;normalizeStoryState(data.storyState||{});renderScene(data.scene??0);}
+function applyChoice(choice){
+  health-=choice.damage||0;sanity-=choice.stress||0;gradeScore+=choice.gradePoints||0;applyStoryEffects(choice.effects);setStoryFlag(choice.flag);if(Array.isArray(choice.flags))choice.flags.forEach(flag=>setStoryFlag(flag));if(choice.flag==="helped")setStoryFlag("helpedReagent");updateStatus();
+  if(health<=0){renderScene(9);return;}
+  if(sanity<=0){renderScene(10);return;}
+  renderScene(choice.next);
+  const changes=[];
+  if(choice.damage)changes.push("Койл задел тебя: здоровье −"+choice.damage);
+  if(choice.stress)changes.push("рассудок −"+choice.stress);
+  if(changes.length)toast(changes.join(" · "));
+}
+$("start-button").addEventListener("click",startGame);
+$("continue-button").addEventListener("click",continueGame);
+$("next-button").addEventListener("click",()=>{const s=scenes[currentScene];if(s.choices.length&&!selectedChoice){toast("Сначала выбери вариант");return;}if(selectedChoice)applyChoice(selectedChoice);else renderScene(Math.min(currentScene+1,scenes.length-1));});
 $("save-button").addEventListener("click",()=>saveGame(true));
 $("menu-button").addEventListener("click",()=>showScreen("pause-screen"));
 $("resume-button").addEventListener("click",()=>showScreen("story-screen"));
