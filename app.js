@@ -68,7 +68,7 @@ const scenes = [
   {
     chapter:"ЛИЧНАЯ КОМНАТА",label:"SLEEP ROOM · VICTORIA",speaker:"Рассказчик",title:"Тишина после оценки",
     text:"Дверь личной комнаты реагента открывается с привычным металлическим щелчком. Вика входит и на секунду замирает на пороге.\\n\\nЭто её обычная комната в жилом блоке: узкая кровать, небольшой стол с радиоприёмником, зеркало и скромные вещи, которые Murkoff разрешает хранить при себе. Ничего особенного. Просто место, куда она возвращается после испытаний.\\n\\nНо сегодня Вика не чувствует облегчения. Она всё ещё плачет после комнаты оценки. Слёзы оставили влажные дорожки на щеках, дыхание то и дело сбивается. Она закрывает дверь и остаётся стоять посреди комнаты, будто забыла, зачем сюда пришла.\\n\\nЕё взгляд поднимается к стене. Над кроватью висит портрет доктора Истермана. Над ним — аккуратная надпись: DADDY. Вика подходит ближе и долго смотрит на портрет.\\n\\n— Пап...\\n\\nОна пытается улыбнуться, но губы дрожат.\\n— Я же хорошо справилась. Правда. Я старалась. Я думала, ты будешь там... Я ждала тебя.\\n\\nВика садится на край кровати и смотрит на радиоприёмник. Обычно знакомый голос мог появиться хотя бы оттуда. Она ждёт несколько секунд. Радио молчит.\\n\\n— Почему меня отправили одну?.. Я не понимаю. Ты даже не пришёл посмотреть, как я справилась.\\n\\nОна закрывает лицо ладонями. Плечи вздрагивают от новых всхлипов. Потом ложится на кровать, не переодеваясь, и поворачивается к портрету.\\n\\n— Я хочу к тебе, папа...\\n\\nКомната остаётся тихой. На стене над портретом по-прежнему написано DADDY. Радиоприёмник не включается.",
-    choices:[{label:"Проверить радиоприёмник и журнал вызовов.",next:14,flag:"roomPortraitVisited",effects:{attachment:2}}],ending:false
+    choices:[{label:"Проверить радиоприёмник и журнал вызовов.",next:14,effects:{attachment:2}}],ending:false
 
   },
   {
@@ -235,9 +235,10 @@ const scenes = [
 
 ];
 let currentScene=0, selectedChoice=null, health=100, sanity=100, gradeScore=0;
-const storyState={trust:0,attachment:0,independence:0,murkoffLoyalty:0,evidence:0,composure:100,flags:{}};
-const stateKeys=["trust","attachment","independence","murkoffLoyalty","evidence","composure"];
-function normalizeStoryState(data={}){for(const key of stateKeys){const n=Number(data[key]??storyState[key]);storyState[key]=Math.max(0,Math.min(100,Number.isFinite(n)?n:0));}storyState.flags={...(data.flags||{})};}
+const storyDefaults={trust:35,attachment:75,independence:45,murkoffLoyalty:50,evidence:0,composure:80};
+const storyState={...storyDefaults,flags:{}};
+const stateKeys=Object.keys(storyDefaults);
+function normalizeStoryState(data={}){for(const key of stateKeys){const n=Number(data[key]??storyDefaults[key]);storyState[key]=Math.max(0,Math.min(100,Number.isFinite(n)?n:storyDefaults[key]));}storyState.flags={...(data.flags||{})};}
 function setStoryFlag(flag,value=true){if(flag)storyState.flags[flag]=value;}
 function applyStoryEffects(effects={}){for(const [key,delta] of Object.entries(effects)){if(stateKeys.includes(key))storyState[key]=Math.max(0,Math.min(100,storyState[key]+delta));}}
 const $=id=>document.getElementById(id);
@@ -256,6 +257,8 @@ function saveGame(showMessage=true){localStorage.setItem(SAVE_KEY,JSON.stringify
 function getGrade(){return gradeScore>=13?"A+":gradeScore>=11?"A":gradeScore>=9?"A-":gradeScore>=7?"B+":gradeScore>=5?"B":"B-";}
 function renderScene(index){
   currentScene=Math.max(0,Math.min(index,scenes.length-1));
+  if(currentScene===13)setStoryFlag("roomPortraitVisited");
+  if(currentScene===12){storyState.flags.trialGrade=getGrade();setStoryFlag("trialCompleted");}
   const baseScene=scenes[currentScene];selectedChoice=null;
   let s=baseScene;
   if(currentScene===12){
@@ -274,10 +277,10 @@ function renderScene(index){
   $("other-character").classList.toggle("hidden",!s.coyle);
   updateStatus();showScreen("story-screen");saveGame(false);
 }
-function startGame(){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;gradeScore=0;normalizeStoryState({trust:0,attachment:0,independence:0,murkoffLoyalty:0,evidence:0,composure:100,flags:{}});renderScene(0);}
+function startGame(){localStorage.removeItem(SAVE_KEY);health=100;sanity=100;gradeScore=0;normalizeStoryState({...storyDefaults,flags:{}});renderScene(0);}
 function continueGame(){const data=readSave()||{};health=data.health??100;sanity=data.sanity??100;gradeScore=data.gradeScore??0;normalizeStoryState(data.storyState||{});renderScene(data.scene??0);}
 function applyChoice(choice){
-  health-=choice.damage||0;sanity-=choice.stress||0;gradeScore+=choice.gradePoints||0;applyStoryEffects(choice.effects);setStoryFlag(choice.flag);if(Array.isArray(choice.flags))choice.flags.forEach(flag=>setStoryFlag(flag));updateStatus();
+  health-=choice.damage||0;sanity-=choice.stress||0;gradeScore+=choice.gradePoints||0;applyStoryEffects(choice.effects);setStoryFlag(choice.flag);if(Array.isArray(choice.flags))choice.flags.forEach(flag=>setStoryFlag(flag));if(choice.flag==="helped")setStoryFlag("helpedReagent");updateStatus();
   if(health<=0){renderScene(9);return;}
   if(sanity<=0){renderScene(10);return;}
   renderScene(choice.next);
