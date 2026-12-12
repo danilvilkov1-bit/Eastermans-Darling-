@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111018">
+  <meta name="description" content="Easterman's Darling — интерактивная сюжетная игра.">
+  <title>Easterman's Darling</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <span class="eyebrow">СЮЖЕТНАЯ ИГРА</span>
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Звук выключен">♫</button>
+    </header>
+
+    <section class="screen active" id="title-screen" aria-labelledby="game-title">
+      <div class="title-art" aria-hidden="true">
+        <div class="door-frame"><div class="door-light"></div><span class="door-number">07</span></div>
+        <span class="art-caption">ОТДЕЛЕНИЕ № 7 · ДОСТУП ОГРАНИЧЕН</span>
+      </div>
+      <div class="title-copy">
+        <p class="kicker">НЕ ВСЕ ДВЕРИ СТОИТ ОТКРЫВАТЬ</p>
+        <h1 id="game-title">Easterman's<br><em>Darling</em></h1>
+        <p class="subtitle">История о месте, где у каждого есть своё назначение.</p>
+      </div>
+      <div class="menu-actions">
+        <button class="primary-button" id="start-button">Начать историю <span>→</span></button>
+        <button class="secondary-button" id="continue-button" hidden>Продолжить</button>
+        <button class="text-button" id="reset-button">Сбросить прогресс</button>
+      </div>
+      <footer class="title-footer"><span>ALPHA 1</span><span>МОБИЛЬНАЯ ВЕРСИЯ</span></footer>
+    </section>
+
+    <section class="screen" id="story-screen" aria-live="polite">
+      <div class="chapter-line"><span id="chapter-label">ПРОЛОГ</span><span id="scene-counter">01 / 05</span></div>
+      <div class="scene-visual" id="scene-visual">
+        <div class="hallway"><div class="hall-light"></div><div class="hall-door"></div></div>
+        <span class="visual-note" id="visual-note">КОРИДОР · НОЧЬ</span>
+      </div>
+      <article class="dialogue-panel">
+        <p class="speaker" id="speaker">Рассказчик</p>
+        <h2 id="dialogue-title">Добро пожаловать.</h2>
+        <p class="dialogue-text" id="dialogue-text"></p>
+        <div class="choices" id="choices"></div>
+        <button class="next-button" id="next-button">Далее <span>→</span></button>
+      </article>
+      <footer class="game-footer">
+        <button class="small-button" id="save-button">Сохранить</button>
+        <button class="small-button" id="menu-button">В меню</button>
+      </footer>
+    </section>
+
+    <section class="screen" id="pause-screen">
+      <div class="pause-card">
+        <p class="kicker">ПАУЗА</p>
+        <h2>История подождёт.</h2>
+        <button class="primary-button" id="resume-button">Вернуться <span>→</span></button>
+        <button class="secondary-button" id="pause-save-button">Сохранить прогресс</button>
+        <button class="text-button" id="pause-menu-button">В главное меню</button>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
